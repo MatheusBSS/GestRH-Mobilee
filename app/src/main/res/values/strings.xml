@@ -74,4 +74,8 @@
     <string name="dados_no_aparelho">Dados neste aparelho</string>
     <string name="armazenamento_local_descricao">Demandas e funcionários ficam salvos neste celular. Você pode consultar e registrar atividades sem internet.</string>
     <string name="cuidado_desinstalacao">Desinstalar o aplicativo ou limpar seus dados apaga os registros locais.</string>
+    <string name="proximo_prazo">Próximo prazo em aberto</string>
+    <string name="sem_proximos_prazos">Nenhum prazo futuro</string>
+    <string name="prazos_descricao">Atividades não concluídas com prazo a partir de hoje.</string>
+    <string name="resultados_demandas">Demandas · %1$d</string>
 </resources>

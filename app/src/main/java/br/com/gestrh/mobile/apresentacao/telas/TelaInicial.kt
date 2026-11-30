@@ -3,6 +3,11 @@ package br.com.gestrh.mobile.apresentacao.telas
 import br.com.gestrh.mobile.apresentacao.componentes.CabecalhoTela
 import br.com.gestrh.mobile.apresentacao.componentes.BotaoPrincipal
 import br.com.gestrh.mobile.apresentacao.funcionarios.EstadoFuncionarios
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.FilterChip
@@ -71,7 +76,7 @@ fun TelaInicial(
     val resumo = remember(estado.demandas, hoje) { resumirDemandas(estado.demandas, hoje) }
     Scaffold(modifier = modifier) { espacoDasBarras ->
         LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(espacoDasBarras),
+            modifier = Modifier.fillMaxSize().padding(espacoDasBarras).testTag("lista_demandas"),
             contentPadding = PaddingValues(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -90,13 +95,32 @@ fun TelaInicial(
                 }
             }
             if (!estado.carregando && !estado.falhou) {
-                if (exibirResumo) item { ResumoInicial(resumo) }
+                if (exibirResumo) {
+                    item { ResumoInicial(resumo, aoFiltrar) }
+                    item {
+                        val proximoPrazo = estado.demandas
+                            .filter { it.situacao != SituacaoDemanda.CONCLUIDA && !it.prazo.isBefore(hoje) }
+                            .minOfOrNull { it.prazo }
+                        Surface(color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(stringResource(R.string.proximo_prazo), style = MaterialTheme.typography.titleMedium)
+                                Text(proximoPrazo?.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                                    ?: stringResource(R.string.sem_proximos_prazos),
+                                    style = MaterialTheme.typography.titleLarge)
+                                Text(stringResource(R.string.prazos_descricao),
+                                    style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
                 item {
                     OutlinedTextField(
                         value = busca, onValueChange = aoBuscar,
                         label = { Text(stringResource(R.string.buscar_demandas)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().testTag("busca_demandas"),
+                        shape = MaterialTheme.shapes.medium,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { foco.clearFocus() }),
                         trailingIcon = if (busca.isNotEmpty()) {
@@ -119,7 +143,7 @@ fun TelaInicial(
                 }
             }
             item {
-                Text(stringResource(R.string.demands_title), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.resultados_demandas, visiveis.size), style = MaterialTheme.typography.titleLarge)
             }
             when {
                 estado.carregando -> item {
@@ -162,22 +186,31 @@ private fun CartaoDemanda(demanda: Demanda, hoje: LocalDate, nomeFuncionario: St
         SituacaoDemanda.EM_ANDAMENTO -> R.string.situacao_em_andamento
         SituacaoDemanda.CONCLUIDA -> R.string.situacao_concluida
     }
-    OutlinedCard(onClick = aoEditar, modifier = Modifier.fillMaxWidth().testTag("demanda_${demanda.id}")) {
+    OutlinedCard(colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface), onClick = aoEditar, modifier = Modifier.fillMaxWidth().testTag("demanda_${demanda.id}")) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(demanda.titulo, style = MaterialTheme.typography.titleMedium)
+            Text(demanda.titulo, style = MaterialTheme.typography.titleLarge)
             if (demanda.estaVencida(hoje)) {
                 Text(stringResource(R.string.demanda_vencida), color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.labelLarge)
             }
             Text(stringResource(R.string.prazo_selecionado,
                 demanda.prazo.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))))
-            Text(stringResource(R.string.situacao_lista, stringResource(situacao)))
+            Surface(
+                color = if (demanda.situacao == SituacaoDemanda.CONCLUIDA)
+                    MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+                shape = MaterialTheme.shapes.small
+            ) {
+                Text(stringResource(R.string.situacao_lista, stringResource(situacao)),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.labelLarge)
+            }
             if (demanda.funcionarioId != null) {
                 Text(stringResource(R.string.funcionario_lista,
                     nomeFuncionario ?: stringResource(R.string.funcionario_indisponivel)))
             }
             if (demanda.observacao.isNotBlank()) {
-                Text(demanda.observacao, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(demanda.observacao, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -198,19 +231,33 @@ private fun rotuloFiltro(filtro: FiltroDemandas): Int = when (filtro) {
     FiltroDemandas.VENCIDAS -> R.string.filtro_vencidas
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ResumoInicial(resumo: ResumoDemandas) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth().testTag("resumo_demandas")) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.resumo_demandas), style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.resumo_pendentes, resumo.pendentes))
-                Text(stringResource(R.string.resumo_andamento, resumo.emAndamento))
-                Text(stringResource(R.string.resumo_concluidas, resumo.concluidas))
-                Text(stringResource(R.string.resumo_vencidas, resumo.vencidas), color = MaterialTheme.colorScheme.error)
+private fun ResumoInicial(resumo: ResumoDemandas, aoFiltrar: (FiltroDemandas) -> Unit) {
+    Column(Modifier.fillMaxWidth().testTag("resumo_demandas"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.resumo_demandas), style = MaterialTheme.typography.titleLarge)
+        val indicadores = listOf(
+            Triple(R.string.resumo_pendentes, resumo.pendentes, FiltroDemandas.PENDENTES),
+            Triple(R.string.resumo_andamento, resumo.emAndamento, FiltroDemandas.EM_ANDAMENTO),
+            Triple(R.string.resumo_concluidas, resumo.concluidas, FiltroDemandas.CONCLUIDAS),
+            Triple(R.string.resumo_vencidas, resumo.vencidas, FiltroDemandas.VENCIDAS)
+        )
+        indicadores.chunked(2).forEach { linha ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                linha.forEach { (rotulo, quantidade, filtro) ->
+                    OutlinedCard(
+                        onClick = { aoFiltrar(filtro) },
+                        modifier = Modifier.weight(1f).heightIn(min = 84.dp).testTag("resumo_${filtro.name}"),
+                        colors = CardDefaults.outlinedCardColors(containerColor =
+                            if (filtro == FiltroDemandas.VENCIDAS && quantidade > 0)
+                                MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surface)
+                    ) {
+                        Text(stringResource(rotulo, quantidade), modifier = Modifier.padding(16.dp),
+                            style = MaterialTheme.typography.titleMedium)
+                    }
+                }
             }
-            Text(stringResource(R.string.explicacao_resumo), style = MaterialTheme.typography.bodySmall)
         }
+        Text(stringResource(R.string.explicacao_resumo), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
