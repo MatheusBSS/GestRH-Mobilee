@@ -1,5 +1,9 @@
 package br.com.gestrh.mobile.apresentacao
 
+import androidx.activity.compose.BackHandler
+import br.com.gestrh.mobile.apresentacao.navegacao.NavegacaoPrincipal
+import br.com.gestrh.mobile.apresentacao.navegacao.SecaoPrincipal
+import br.com.gestrh.mobile.apresentacao.telas.TelaConfiguracoes
 import br.com.gestrh.mobile.dados.RepositorioFuncionarios
 import br.com.gestrh.mobile.apresentacao.funcionarios.FuncionariosViewModel
 import br.com.gestrh.mobile.apresentacao.telas.TelaFuncionarios
@@ -49,7 +53,7 @@ fun AplicativoGestRH(
     var demandaEmEdicao by rememberSaveable { mutableStateOf<Long?>(null) }
     val idEdicao = demandaEmEdicao
 
-    var mostrandoFuncionarios by rememberSaveable { mutableStateOf(false) }
+    var secao by rememberSaveable { mutableStateOf(SecaoPrincipal.INICIO) }
     var cadastrandoFuncionario by rememberSaveable { mutableStateOf(false) }
 
     val fonteFuncionarios = remember(repositorioFuncionarios, contexto) {
@@ -58,26 +62,18 @@ fun AplicativoGestRH(
     val funcionarios: FuncionariosViewModel = viewModel { FuncionariosViewModel(fonteFuncionarios) }
     val estadoFuncionarios by funcionarios.estado.collectAsStateWithLifecycle()
 
-    if (mostrandoFuncionarios) {
-        if (cadastrandoFuncionario) {
-            TelaCadastroFuncionario(
-                aoSalvar = funcionarios::salvar,
-                aoVoltar = { cadastrandoFuncionario = false },
-                salvando = funcionarios.salvando,
-                salvo = funcionarios.salvo,
-                falhou = funcionarios.falhaSalvamento
-            )
-        } else {
-            TelaFuncionarios(
-                estado = estadoFuncionarios,
-                aoNovoFuncionario = {
-                    funcionarios.iniciarCadastro()
-                    cadastrandoFuncionario = true
-                },
-                aoTentarNovamente = funcionarios::carregar,
-                aoVoltar = { mostrandoFuncionarios = false }
-            )
-        }
+    BackHandler(enabled = !mostrandoCadastro && idEdicao == null && !cadastrandoFuncionario && secao != SecaoPrincipal.INICIO) {
+        secao = SecaoPrincipal.INICIO
+    }
+
+    if (cadastrandoFuncionario) {
+        TelaCadastroFuncionario(
+            aoSalvar = funcionarios::salvar,
+            aoVoltar = { cadastrandoFuncionario = false },
+            salvando = funcionarios.salvando,
+            salvo = funcionarios.salvo,
+            falhou = funcionarios.falhaSalvamento
+        )
     } else if (idEdicao != null) {
         LaunchedEffect(idEdicao) {
             if (edicao.demanda?.id != idEdicao && !edicao.carregando && !edicao.falhaConsulta) {
@@ -100,16 +96,35 @@ fun AplicativoGestRH(
             erroAoSalvar = if (cadastro.falhou) stringResource(R.string.falha_salvamento) else null
         )
     } else {
-        TelaInicial(estado = estadoLista, funcionarios = estadoFuncionarios, aoTentarNovamente = lista::carregar,
-            busca = busca, filtro = filtro, hoje = hoje,
-            aoBuscar = { busca = it }, aoFiltrar = { filtro = it },
-            aoFuncionarios = { mostrandoFuncionarios = true },
-            aoEditarDemanda = { id ->
-                edicao.carregar(id)
-                demandaEmEdicao = id
-            }, aoNovaDemanda = {
-            cadastro.iniciarCadastro()
-            mostrandoCadastro = true
-        })
+        NavegacaoPrincipal(secao = secao, aoSelecionar = { secao = it }) {
+            when (secao) {
+                SecaoPrincipal.FUNCIONARIOS -> TelaFuncionarios(
+                    estado = estadoFuncionarios,
+                    aoNovoFuncionario = {
+                        funcionarios.iniciarCadastro()
+                        cadastrandoFuncionario = true
+                    },
+                    aoTentarNovamente = funcionarios::carregar,
+                    aoVoltar = { secao = SecaoPrincipal.INICIO }
+                )
+                SecaoPrincipal.CONFIGURACOES -> TelaConfiguracoes()
+                SecaoPrincipal.INICIO, SecaoPrincipal.DEMANDAS -> TelaInicial(
+                    estado = estadoLista, funcionarios = estadoFuncionarios,
+                    aoTentarNovamente = lista::carregar,
+                    busca = busca, filtro = filtro, hoje = hoje,
+                    aoBuscar = { busca = it }, aoFiltrar = { filtro = it },
+                    exibirResumo = secao == SecaoPrincipal.INICIO,
+                    exibirAtalhoFuncionarios = false,
+                    aoEditarDemanda = { id ->
+                        edicao.carregar(id)
+                        demandaEmEdicao = id
+                    },
+                    aoNovaDemanda = {
+                        cadastro.iniciarCadastro()
+                        mostrandoCadastro = true
+                    }
+                )
+            }
+        }
     }
 }
