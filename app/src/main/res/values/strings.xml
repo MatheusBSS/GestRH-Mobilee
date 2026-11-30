@@ -78,4 +78,12 @@
     <string name="sem_proximos_prazos">Nenhum prazo futuro</string>
     <string name="prazos_descricao">Atividades não concluídas com prazo a partir de hoje.</string>
     <string name="resultados_demandas">Demandas · %1$d</string>
+    <string name="dados_atividade">Dados da atividade</string>
+    <string name="prazo_situacao">Prazo e acompanhamento</string>
+    <string name="vinculo_atividade">Vínculo com funcionário</string>
+    <string name="dados_funcionario">Identificação</string>
+    <string name="instrucao_funcionario">Informe o nome. Use a observação apenas quando necessário.</string>
+    <string name="funcionarios_descricao">Pessoas que podem ser associadas às demandas.</string>
+    <string name="convite_funcionarios">Toque em Novo funcionário para cadastrar a primeira pessoa.</string>
+    <string name="voltar_demandas">Voltar às demandas</string>
 </resources>

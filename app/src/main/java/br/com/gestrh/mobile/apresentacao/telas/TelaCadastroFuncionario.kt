@@ -1,5 +1,11 @@
 package br.com.gestrh.mobile.apresentacao.telas
 
+import br.com.gestrh.mobile.apresentacao.componentes.CabecalhoTela
+import br.com.gestrh.mobile.apresentacao.componentes.SecaoFormulario
+import br.com.gestrh.mobile.apresentacao.componentes.MensagemFormulario
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,6 +44,8 @@ fun TelaCadastroFuncionario(
     var tentouSalvar by rememberSaveable { mutableStateOf(false) }
     val erroNome = tentouSalvar && nome.isBlank()
     val editavel = !salvando && !salvo
+    val foco = LocalFocusManager.current
+    val teclado = LocalSoftwareKeyboardController.current
     BackHandler { if (!salvando) aoVoltar() }
     Scaffold { espacoDasBarras ->
         Column(
@@ -45,7 +53,8 @@ fun TelaCadastroFuncionario(
                 .verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(stringResource(R.string.novo_funcionario), style = MaterialTheme.typography.headlineMedium)
+            CabecalhoTela(stringResource(R.string.novo_funcionario), stringResource(R.string.instrucao_funcionario))
+            SecaoFormulario(stringResource(R.string.dados_funcionario)) {
             OutlinedTextField(
                 value = nome, onValueChange = { nome = it },
                 label = { Text(stringResource(R.string.nome_funcionario)) },
@@ -58,14 +67,17 @@ fun TelaCadastroFuncionario(
                 label = { Text(stringResource(R.string.observacao_demanda)) },
                 modifier = Modifier.fillMaxWidth(), minLines = 3, maxLines = 6, enabled = editavel
             )
-            if (falhou) Text(stringResource(R.string.falha_salvamento), color = MaterialTheme.colorScheme.error)
+            }
+            if (falhou) MensagemFormulario(stringResource(R.string.falha_salvamento), erro = true)
             if (salvo) {
-                Text(stringResource(R.string.funcionario_salvo), color = MaterialTheme.colorScheme.primary)
+                MensagemFormulario(stringResource(R.string.funcionario_salvo))
             } else {
                 Button(onClick = {
+                    foco.clearFocus()
+                    teclado?.hide()
                     tentouSalvar = true
                     if (nome.isNotBlank()) aoSalvar(nome, observacao)
-                }, enabled = !salvando, modifier = Modifier.fillMaxWidth()) {
+                }, enabled = !salvando, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text(stringResource(if (salvando) R.string.salvando_demanda else R.string.salvar_funcionario))
                 }
             }

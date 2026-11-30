@@ -5,6 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -53,12 +56,19 @@ class FluxoDemandasTest {
 
     private fun aguardarTexto(texto: String) {
         tela.waitUntil(5_000) {
-            tela.onAllNodesWithText(texto).fetchSemanticsNodes().isNotEmpty()
+            runCatching {
+                if (tela.onAllNodesWithText(texto).fetchSemanticsNodes().isEmpty()) {
+                    tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText(texto))
+                }
+                tela.onAllNodesWithText(texto).fetchSemanticsNodes().isNotEmpty()
+            }.getOrDefault(false)
         }
+        runCatching { tela.onNodeWithText(texto).performScrollTo() }
     }
 
     @Test
     fun cadastraEConsultaDemandaSemReabrirAplicativo() {
+        tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()
         tela.onNodeWithText("Título *").performTextInput("Férias de exemplo")
         tela.onNodeWithText("Observação (opcional)").performScrollTo().performTextInput("Conferir datas")
@@ -69,9 +79,9 @@ class FluxoDemandasTest {
         aguardarTexto("Demanda salva no celular.")
         tela.onNodeWithText("Voltar ao início").performScrollTo().performClick()
         aguardarTexto("Férias de exemplo")
-        tela.onNodeWithText("Férias de exemplo").assertIsDisplayed()
-        tela.onNodeWithText("Situação: Em andamento").assertIsDisplayed()
-        tela.onNodeWithText("Conferir datas").assertIsDisplayed()
+        tela.onNodeWithText("Férias de exemplo").performScrollTo().assertIsDisplayed()
+        tela.onNodeWithText("Situação: Em andamento").performScrollTo().assertIsDisplayed()
+        tela.onNodeWithText("Conferir datas").performScrollTo().assertIsDisplayed()
         tela.onNodeWithText("Nenhuma demanda cadastrada").assertDoesNotExist()
         runBlocking {
             val registros = repositorio.observarDemandas().first()
@@ -79,6 +89,7 @@ class FluxoDemandasTest {
             assertEquals(LocalDate.now(), registros.single().prazo)
             assertEquals(SituacaoDemanda.EM_ANDAMENTO, registros.single().situacao)
         }
+        tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()
         tela.onNodeWithText("Férias de exemplo").assertDoesNotExist()
         tela.onNodeWithText("Cancelar").performScrollTo().performClick()
@@ -87,6 +98,7 @@ class FluxoDemandasTest {
 
     @Test
     fun cancelarPreenchimentoNaoCriaDemanda() {
+        tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()
         tela.onNodeWithText("Título *").performTextInput("Não salvar")
         tela.onNodeWithText("Cancelar").performScrollTo().performClick()
@@ -99,7 +111,7 @@ class FluxoDemandasTest {
             repositorio.cadastrar("Demanda original", LocalDate.of(2026, 10, 25), "Observação original", SituacaoDemanda.EM_ANDAMENTO)
         }
         aguardarTexto("Demanda original")
-        tela.onNodeWithText("Demanda original").performClick()
+        tela.onNodeWithText("Demanda original").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Título *").assertTextContains("Demanda original")
         tela.onNodeWithText("Observação (opcional)").assertTextContains("Observação original")
@@ -116,6 +128,7 @@ class FluxoDemandasTest {
             assertEquals("Observação revisada", registros.single().observacao)
             assertEquals(SituacaoDemanda.EM_ANDAMENTO, registros.single().situacao)
         }
+        tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()
         tela.onNodeWithText("Demanda revisada").assertDoesNotExist()
     }
@@ -127,13 +140,13 @@ class FluxoDemandasTest {
             requireNotNull(repositorio.buscarDemanda(id))
         }
         aguardarTexto("Manter demanda")
-        tela.onNodeWithText("Manter demanda").performClick()
+        tela.onNodeWithText("Manter demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Título *").performTextReplacement("Descartar alteração")
         tela.onNodeWithText("Cancelar").performScrollTo().performClick()
         aguardarTexto("Manter demanda")
         runBlocking { assertEquals(listOf(original), repositorio.observarDemandas().first()) }
-        tela.onNodeWithText("Manter demanda").performClick()
+        tela.onNodeWithText("Manter demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Título *").assertTextContains("Manter demanda")
     }
@@ -144,7 +157,7 @@ class FluxoDemandasTest {
             repositorio.cadastrar("Conferir folha", LocalDate.of(2026, 10, 25), "Conferir informações")
         }
         aguardarTexto("Conferir folha")
-        tela.onNodeWithText("Conferir folha").performClick()
+        tela.onNodeWithText("Conferir folha").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Pendente").performScrollTo().assertIsSelected()
         tela.onNodeWithText("Concluída").performScrollTo().performClick()
@@ -158,7 +171,7 @@ class FluxoDemandasTest {
             assertEquals(id, registros.single().id)
             assertEquals(SituacaoDemanda.CONCLUIDA, registros.single().situacao)
         }
-        tela.onNodeWithText("Conferir folha").performClick()
+        tela.onNodeWithText("Conferir folha").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Concluída").performScrollTo().assertIsSelected()
         tela.onNodeWithText("Em andamento").performScrollTo().performClick()
@@ -172,6 +185,7 @@ class FluxoDemandasTest {
         val funcionarios = br.com.gestrh.mobile.dados.RepositorioFuncionarios(banco.funcionarios())
         val ana = runBlocking { funcionarios.cadastrar("Ana exemplo") }
         val bruno = runBlocking { funcionarios.cadastrar("Bruno exemplo") }
+        tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()
         tela.onNodeWithText("Título *").performTextInput("Férias vinculadas")
         tela.onNodeWithText("Selecionar prazo *").performScrollTo().performClick()

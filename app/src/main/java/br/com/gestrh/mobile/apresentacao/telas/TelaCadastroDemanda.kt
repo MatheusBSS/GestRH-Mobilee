@@ -3,6 +3,14 @@ package br.com.gestrh.mobile.apresentacao.telas
 import br.com.gestrh.mobile.apresentacao.funcionarios.EstadoFuncionarios
 import android.app.DatePickerDialog
 import androidx.activity.compose.BackHandler
+import br.com.gestrh.mobile.apresentacao.componentes.CabecalhoTela
+import br.com.gestrh.mobile.apresentacao.componentes.SecaoFormulario
+import br.com.gestrh.mobile.apresentacao.componentes.MensagemFormulario
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +43,7 @@ import br.com.gestrh.mobile.dados.modelos.SituacaoDemanda
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TelaCadastroDemanda(
     aoSalvar: (String, LocalDate, String, SituacaoDemanda, Long?) -> Unit,
@@ -44,7 +53,8 @@ fun TelaCadastroDemanda(
     erroAoSalvar: String? = null,
     demandaInicial: Demanda? = null,
     funcionarios: EstadoFuncionarios = EstadoFuncionarios(carregando = false),
-    aoRecarregarFuncionarios: () -> Unit = {}
+    aoRecarregarFuncionarios: () -> Unit = {},
+    rotuloRetorno: Int = R.string.voltar_inicio
 ) {
     var titulo by rememberSaveable { mutableStateOf(demandaInicial?.titulo.orEmpty()) }
     var observacao by rememberSaveable { mutableStateOf(demandaInicial?.observacao.orEmpty()) }
@@ -53,6 +63,8 @@ fun TelaCadastroDemanda(
     var funcionarioId by rememberSaveable { mutableStateOf(demandaInicial?.funcionarioId) }
     var tentouSalvar by rememberSaveable { mutableStateOf(false) }
     val contexto = LocalContext.current
+    val foco = LocalFocusManager.current
+    val teclado = LocalSoftwareKeyboardController.current
     val prazo = prazoEmDias?.let(LocalDate::ofEpochDay)
     val editavel = !salvando && !salvo
     val erroTitulo = tentouSalvar && titulo.isBlank()
@@ -66,8 +78,9 @@ fun TelaCadastroDemanda(
                 .imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(stringResource(if (demandaInicial == null) R.string.nova_demanda else R.string.editar_demanda), style = MaterialTheme.typography.headlineMedium)
-            Text(stringResource(R.string.instrucao_cadastro))
+            CabecalhoTela(stringResource(if (demandaInicial == null) R.string.nova_demanda else R.string.editar_demanda),
+                stringResource(R.string.instrucao_cadastro))
+            SecaoFormulario(stringResource(R.string.dados_atividade)) {
             OutlinedTextField(
                 value = titulo,
                 onValueChange = { titulo = it },
@@ -87,10 +100,14 @@ fun TelaCadastroDemanda(
                 maxLines = 6,
                 enabled = editavel
             )
+            }
+            SecaoFormulario(stringResource(R.string.prazo_situacao)) {
             OutlinedButton(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = editavel,
                 onClick = {
+                    foco.clearFocus()
+                    teclado?.hide()
                     val dataInicial = prazo ?: LocalDate.now()
                     DatePickerDialog(
                         contexto,
@@ -106,6 +123,7 @@ fun TelaCadastroDemanda(
             }
             if (erroPrazo) Text(stringResource(R.string.erro_prazo), color = MaterialTheme.colorScheme.error)
             Text(stringResource(R.string.situacao_demanda), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SituacaoDemanda.entries.forEach { situacao ->
                 val rotulo = when (situacao) {
                     SituacaoDemanda.PENDENTE -> R.string.situacao_pendente
@@ -119,19 +137,25 @@ fun TelaCadastroDemanda(
                     enabled = editavel
                 )
             }
+            }
+            }
+            SecaoFormulario(stringResource(R.string.vinculo_atividade)) {
             SeletorFuncionario(
                 estado = funcionarios, selecionado = funcionarioId,
                 habilitado = editavel, aoSelecionar = { funcionarioId = it },
                 aoTentarNovamente = aoRecarregarFuncionarios
             )
-            if (erroAoSalvar != null) Text(erroAoSalvar, color = MaterialTheme.colorScheme.error)
+            }
+            if (erroAoSalvar != null) MensagemFormulario(erroAoSalvar, erro = true)
             if (salvo) {
-                Text(stringResource(if (demandaInicial == null) R.string.demanda_salva else R.string.alteracoes_salvas), color = MaterialTheme.colorScheme.primary)
+                MensagemFormulario(stringResource(if (demandaInicial == null) R.string.demanda_salva else R.string.alteracoes_salvas))
             } else {
                 Button(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     enabled = !salvando,
                     onClick = {
+                        foco.clearFocus()
+                        teclado?.hide()
                         tentouSalvar = true
                         if (titulo.isNotBlank() && prazo != null) {
                             aoSalvar(titulo, prazo, observacao, SituacaoDemanda.valueOf(situacaoEscolhida), funcionarioId)
@@ -142,7 +166,7 @@ fun TelaCadastroDemanda(
                 }
             }
             TextButton(onClick = aoVoltar, enabled = !salvando, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(if (salvo) R.string.voltar_inicio else R.string.cancelar_cadastro))
+                Text(stringResource(if (salvo) rotuloRetorno else R.string.cancelar_cadastro))
             }
         }
     }
