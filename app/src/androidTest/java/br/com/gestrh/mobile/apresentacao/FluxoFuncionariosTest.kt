@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -37,7 +38,7 @@ class FluxoFuncionariosTest {
         tela.setContent {
             TemaGestRH { AplicativoGestRH(RepositorioDemandas(banco.demandas()), funcionarios) }
         }
-        tela.onNodeWithText("Funcionários").performScrollTo().performClick()
+        tela.onNodeWithTag("navegacao_FUNCIONARIOS").performClick()
         aguardarTexto("Nenhum funcionário cadastrado")
     }
 

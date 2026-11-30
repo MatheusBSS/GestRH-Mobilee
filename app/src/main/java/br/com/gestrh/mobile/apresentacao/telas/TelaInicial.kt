@@ -1,5 +1,7 @@
 package br.com.gestrh.mobile.apresentacao.telas
 
+import br.com.gestrh.mobile.apresentacao.componentes.CabecalhoTela
+import br.com.gestrh.mobile.apresentacao.componentes.BotaoPrincipal
 import br.com.gestrh.mobile.apresentacao.funcionarios.EstadoFuncionarios
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -58,7 +60,9 @@ fun TelaInicial(
     filtro: FiltroDemandas = FiltroDemandas.TODAS,
     hoje: LocalDate = LocalDate.now(),
     aoBuscar: (String) -> Unit = {},
-    aoFiltrar: (FiltroDemandas) -> Unit = {}
+    aoFiltrar: (FiltroDemandas) -> Unit = {},
+    exibirResumo: Boolean = true,
+    exibirAtalhoFuncionarios: Boolean = true
 ) {
     val foco = LocalFocusManager.current
     val visiveis = remember(estado.demandas, filtro, busca, hoje) {
@@ -72,22 +76,21 @@ fun TelaInicial(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary)
-                Text(stringResource(R.string.home_subtitle), style = MaterialTheme.typography.bodyLarge)
+                CabecalhoTela(
+                    stringResource(if (exibirResumo) R.string.app_name else R.string.demands_title),
+                    stringResource(if (exibirResumo) R.string.home_subtitle else R.string.lista_demandas_descricao)
+                )
             }
             item {
-                Button(onClick = aoNovaDemanda, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.nova_demanda))
-                }
+                BotaoPrincipal(stringResource(R.string.nova_demanda), aoNovaDemanda)
             }
-            item {
+            if (exibirAtalhoFuncionarios) item {
                 androidx.compose.material3.OutlinedButton(onClick = aoFuncionarios, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.funcionarios))
                 }
             }
             if (!estado.carregando && !estado.falhou) {
-                item { ResumoInicial(resumo) }
+                if (exibirResumo) item { ResumoInicial(resumo) }
                 item {
                     OutlinedTextField(
                         value = busca, onValueChange = aoBuscar,

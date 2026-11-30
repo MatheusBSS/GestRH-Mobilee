@@ -67,4 +67,11 @@
     <string name="resumo_concluidas">Concluídas: %1$d</string>
     <string name="resumo_vencidas">Vencidas: %1$d</string>
     <string name="explicacao_resumo">Totais de todas as demandas. As vencidas também estão entre as pendentes ou em andamento.</string>
+    <string name="nav_inicio">Início</string>
+    <string name="nav_configuracoes">Configurações</string>
+    <string name="lista_demandas_descricao">Consulte e acompanhe suas atividades.</string>
+    <string name="configuracoes_descricao">Informações e cuidados com os seus dados.</string>
+    <string name="dados_no_aparelho">Dados neste aparelho</string>
+    <string name="armazenamento_local_descricao">Demandas e funcionários ficam salvos neste celular. Você pode consultar e registrar atividades sem internet.</string>
+    <string name="cuidado_desinstalacao">Desinstalar o aplicativo ou limpar seus dados apaga os registros locais.</string>
 </resources>
