@@ -75,6 +75,7 @@ class FluxoDemandasTest {
         tela.onNodeWithText("Selecionar prazo *").performScrollTo().performClick()
         onView(withId(android.R.id.button1)).perform(click())
         tela.onNodeWithText("Em andamento").performScrollTo().performClick()
+        tela.onNodeWithText("Alta").performScrollTo().performClick()
         tela.onNodeWithText("Salvar demanda").performScrollTo().performClick()
         aguardarTexto("Demanda salva no celular.")
         tela.onNodeWithText("Voltar ao início").performScrollTo().performClick()
@@ -88,6 +89,7 @@ class FluxoDemandasTest {
             assertEquals(1, registros.size)
             assertEquals(LocalDate.now(), registros.single().prazo)
             assertEquals(SituacaoDemanda.EM_ANDAMENTO, registros.single().situacao)
+            assertEquals(br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda.ALTA, registros.single().prioridade)
         }
         tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()

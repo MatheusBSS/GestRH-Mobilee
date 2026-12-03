@@ -28,7 +28,7 @@ class FuncionariosTest {
 
     private fun abrirBanco(): BancoDeDados = Room.databaseBuilder(
         contexto, BancoDeDados::class.java, nomeBanco
-    ).addMigrations(BancoDeDados.MIGRACAO_1_2, BancoDeDados.MIGRACAO_2_3).build().also { banco = it }
+    ).addMigrations(BancoDeDados.MIGRACAO_1_2, BancoDeDados.MIGRACAO_2_3, BancoDeDados.MIGRACAO_3_4).build().also { banco = it }
 
     @After
     fun limpar() {

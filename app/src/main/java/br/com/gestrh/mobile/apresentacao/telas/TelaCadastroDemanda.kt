@@ -141,8 +141,7 @@ fun TelaCadastroDemanda(
             }
             }
             }
-            SecaoFormulario(stringResource(R.string.vinculo_atividade)) {
-            Text(stringResource(R.string.prioridade), style = MaterialTheme.typography.titleMedium)
+            SecaoFormulario(stringResource(R.string.prioridade)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PrioridadeDemanda.entries.forEach { opcao ->
                     androidx.compose.material3.FilterChip(selected = prioridade == opcao,
@@ -150,6 +149,8 @@ fun TelaCadastroDemanda(
                         label = { Text(stringResource(rotuloPrioridade(opcao))) })
                 }
             }
+            }
+            SecaoFormulario(stringResource(R.string.vinculo_atividade)) {
             SeletorFuncionario(
                 estado = funcionarios, selecionado = funcionarioId,
                 habilitado = editavel, aoSelecionar = { funcionarioId = it },

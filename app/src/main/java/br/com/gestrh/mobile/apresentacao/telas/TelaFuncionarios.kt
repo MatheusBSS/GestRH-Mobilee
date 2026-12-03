@@ -36,7 +36,8 @@ fun TelaFuncionarios(
     estado: EstadoFuncionarios,
     aoNovoFuncionario: () -> Unit,
     aoTentarNovamente: () -> Unit,
-    aoVoltar: () -> Unit
+    aoVoltar: () -> Unit,
+    aoAbrirFuncionario: (Long) -> Unit = {}
 ) {
     BackHandler(onBack = aoVoltar)
     Scaffold { espacoDasBarras ->
@@ -64,7 +65,7 @@ fun TelaFuncionarios(
                     Text(stringResource(R.string.convite_funcionarios), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 else -> items(estado.funcionarios, key = { it.id }) { funcionario ->
-                    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+                    OutlinedCard(onClick = { aoAbrirFuncionario(funcionario.id) }, modifier = Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {

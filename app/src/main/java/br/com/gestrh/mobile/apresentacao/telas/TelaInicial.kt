@@ -180,7 +180,7 @@ fun TelaInicial(
 }
 
 @Composable
-private fun CartaoDemanda(demanda: Demanda, hoje: LocalDate, nomeFuncionario: String?, aoEditar: () -> Unit) {
+internal fun CartaoDemanda(demanda: Demanda, hoje: LocalDate, nomeFuncionario: String?, aoEditar: () -> Unit) {
     val situacao = when (demanda.situacao) {
         SituacaoDemanda.PENDENTE -> R.string.situacao_pendente
         SituacaoDemanda.EM_ANDAMENTO -> R.string.situacao_em_andamento

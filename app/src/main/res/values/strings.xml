@@ -96,4 +96,6 @@
     <string name="prioridade_media">Média</string>
     <string name="prioridade_alta">Alta</string>
     <string name="prioridade_valor">Prioridade: %1$s</string>
+    <string name="demandas_funcionario">Demandas vinculadas a esta pessoa</string>
+    <string name="sem_demandas_funcionario">Nenhuma demanda vinculada a este funcionário.</string>
 </resources>

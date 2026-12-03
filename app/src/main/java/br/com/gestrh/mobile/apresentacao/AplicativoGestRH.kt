@@ -1,6 +1,7 @@
 package br.com.gestrh.mobile.apresentacao
 
 import br.com.gestrh.mobile.apresentacao.telas.TelaDetalhesDemanda
+import br.com.gestrh.mobile.apresentacao.telas.TelaDemandasFuncionario
 import androidx.activity.compose.BackHandler
 import br.com.gestrh.mobile.apresentacao.navegacao.NavegacaoPrincipal
 import br.com.gestrh.mobile.apresentacao.navegacao.SecaoPrincipal
@@ -55,6 +56,7 @@ fun AplicativoGestRH(
     val idEdicao = demandaEmEdicao
     var demandaDetalhada by rememberSaveable { mutableStateOf<Long?>(null) }
 
+    var funcionarioConsultado by rememberSaveable { mutableStateOf<Long?>(null) }
     var secao by rememberSaveable { mutableStateOf(SecaoPrincipal.INICIO) }
     var cadastrandoFuncionario by rememberSaveable { mutableStateOf(false) }
 
@@ -64,7 +66,7 @@ fun AplicativoGestRH(
     val funcionarios: FuncionariosViewModel = viewModel { FuncionariosViewModel(fonteFuncionarios) }
     val estadoFuncionarios by funcionarios.estado.collectAsStateWithLifecycle()
 
-    BackHandler(enabled = !mostrandoCadastro && demandaDetalhada == null && idEdicao == null && !cadastrandoFuncionario && secao != SecaoPrincipal.INICIO) {
+    BackHandler(enabled = !mostrandoCadastro && funcionarioConsultado == null && demandaDetalhada == null && idEdicao == null && !cadastrandoFuncionario && secao != SecaoPrincipal.INICIO) {
         secao = SecaoPrincipal.INICIO
     }
 
@@ -84,7 +86,7 @@ fun AplicativoGestRH(
         }
         key(idEdicao) {
             TelaEdicaoDemanda(edicao,
-                rotuloRetorno = if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
+                rotuloRetorno = if (funcionarioConsultado != null) R.string.voltar_lista else if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
                 aoVoltar = { demandaEmEdicao = null; demandaDetalhada = null },
                 aoTentarNovamente = { edicao.carregar(idEdicao) },
                 funcionarios = estadoFuncionarios, aoRecarregarFuncionarios = funcionarios::carregar)
@@ -98,7 +100,7 @@ fun AplicativoGestRH(
     } else if (mostrandoCadastro) {
         TelaCadastroDemanda(
             aoSalvar = cadastro::salvar,
-            rotuloRetorno = if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
+            rotuloRetorno = if (funcionarioConsultado != null) R.string.voltar_lista else if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
             funcionarios = estadoFuncionarios,
             aoRecarregarFuncionarios = funcionarios::carregar,
             aoVoltar = { mostrandoCadastro = false },
@@ -106,11 +108,16 @@ fun AplicativoGestRH(
             salvo = cadastro.salvo,
             erroAoSalvar = if (cadastro.falhou) stringResource(R.string.falha_salvamento) else null
         )
+    } else if (funcionarioConsultado != null) {
+        TelaDemandasFuncionario(requireNotNull(funcionarioConsultado), estadoFuncionarios, estadoLista, hoje,
+            aoAbrir = { demandaDetalhada = it }, aoVoltar = { funcionarioConsultado = null },
+            aoRecarregar = { lista.carregar(); funcionarios.carregar() })
     } else {
         NavegacaoPrincipal(secao = secao, aoSelecionar = { secao = it }) {
             when (secao) {
                 SecaoPrincipal.FUNCIONARIOS -> TelaFuncionarios(
                     estado = estadoFuncionarios,
+                    aoAbrirFuncionario = { funcionarioConsultado = it },
                     aoNovoFuncionario = {
                         funcionarios.iniciarCadastro()
                         cadastrandoFuncionario = true
