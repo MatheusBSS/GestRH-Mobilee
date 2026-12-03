@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import br.com.gestrh.mobile.dados.RepositorioDemandas
 import br.com.gestrh.mobile.dados.modelos.SituacaoDemanda
 import br.com.gestrh.mobile.dados.modelos.Demanda
+import br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -48,14 +49,14 @@ class EdicaoDemandaViewModel(private val repositorio: RepositorioDemandas) : Vie
         }
     }
 
-    fun salvar(titulo: String, prazo: LocalDate, observacao: String, situacao: SituacaoDemanda, funcionarioId: Long?) {
+    fun salvar(titulo: String, prazo: LocalDate, observacao: String, situacao: SituacaoDemanda, funcionarioId: Long?, prioridade: PrioridadeDemanda = PrioridadeDemanda.MEDIA) {
         val atual = demanda ?: return
         if (salvando || salvo) return
         salvando = true
         falhaSalvamento = false
         viewModelScope.launch {
             try {
-                repositorio.editar(atual.id, titulo, prazo, observacao, situacao, funcionarioId, atualizarVinculo = true)
+                repositorio.editar(atual.id, titulo, prazo, observacao, situacao, funcionarioId, atualizarVinculo = true, prioridade = prioridade)
                 salvo = true
             } catch (cancelamento: CancellationException) {
                 throw cancelamento

@@ -75,6 +75,7 @@ class FluxoDemandasTest {
         tela.onNodeWithText("Selecionar prazo *").performScrollTo().performClick()
         onView(withId(android.R.id.button1)).perform(click())
         tela.onNodeWithText("Em andamento").performScrollTo().performClick()
+        tela.onNodeWithText("Alta").performScrollTo().performClick()
         tela.onNodeWithText("Salvar demanda").performScrollTo().performClick()
         aguardarTexto("Demanda salva no celular.")
         tela.onNodeWithText("Voltar ao início").performScrollTo().performClick()
@@ -88,6 +89,7 @@ class FluxoDemandasTest {
             assertEquals(1, registros.size)
             assertEquals(LocalDate.now(), registros.single().prazo)
             assertEquals(SituacaoDemanda.EM_ANDAMENTO, registros.single().situacao)
+            assertEquals(br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda.ALTA, registros.single().prioridade)
         }
         tela.onNodeWithTag("lista_demandas").performScrollToNode(hasText("Nova demanda"))
         tela.onNodeWithText("Nova demanda").performClick()
@@ -112,6 +114,7 @@ class FluxoDemandasTest {
         }
         aguardarTexto("Demanda original")
         tela.onNodeWithText("Demanda original").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Título *").assertTextContains("Demanda original")
         tela.onNodeWithText("Observação (opcional)").assertTextContains("Observação original")
@@ -141,12 +144,14 @@ class FluxoDemandasTest {
         }
         aguardarTexto("Manter demanda")
         tela.onNodeWithText("Manter demanda").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Título *").performTextReplacement("Descartar alteração")
         tela.onNodeWithText("Cancelar").performScrollTo().performClick()
         aguardarTexto("Manter demanda")
         runBlocking { assertEquals(listOf(original), repositorio.observarDemandas().first()) }
         tela.onNodeWithText("Manter demanda").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Título *").assertTextContains("Manter demanda")
     }
@@ -158,6 +163,7 @@ class FluxoDemandasTest {
         }
         aguardarTexto("Conferir folha")
         tela.onNodeWithText("Conferir folha").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Pendente").performScrollTo().assertIsSelected()
         tela.onNodeWithText("Concluída").performScrollTo().performClick()
@@ -172,6 +178,7 @@ class FluxoDemandasTest {
             assertEquals(SituacaoDemanda.CONCLUIDA, registros.single().situacao)
         }
         tela.onNodeWithText("Conferir folha").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Concluída").performScrollTo().assertIsSelected()
         tela.onNodeWithText("Em andamento").performScrollTo().performClick()
@@ -203,6 +210,7 @@ class FluxoDemandasTest {
             demanda.id
         }
         tela.onNodeWithText("Férias vinculadas").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Ana exemplo").performScrollTo().performClick()
         tela.onNodeWithText("Bruno exemplo").performClick()
@@ -211,12 +219,14 @@ class FluxoDemandasTest {
         tela.onNodeWithText("Voltar ao início").performScrollTo().performClick()
         aguardarTexto("Funcionário: Bruno exemplo")
         tela.onNodeWithText("Férias vinculadas").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Remover vínculo").performScrollTo().performClick()
         tela.onNodeWithText("Cancelar").performScrollTo().performClick()
         aguardarTexto("Funcionário: Bruno exemplo")
         runBlocking { assertEquals(bruno, repositorio.buscarDemanda(id)?.funcionarioId) }
         tela.onNodeWithText("Férias vinculadas").performScrollTo().performClick()
+        tela.onNodeWithText("Editar demanda").performScrollTo().performClick()
         aguardarTexto("Salvar alterações")
         tela.onNodeWithText("Remover vínculo").performScrollTo().performClick()
         tela.onNodeWithText("Salvar alterações").performScrollTo().performClick()

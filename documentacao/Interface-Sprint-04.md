@@ -35,3 +35,11 @@ Os formulários de cadastro e edição compartilham as seções Dados da ativida
 Funcionários passa a usar o cabeçalho e a ação principal padronizados, cartões com inicial do nome e orientação quando a lista está vazia. O retorno após salvar uma demanda identifica a área de origem.
 
 As mudanças preservam os requisitos de campos obrigatórios, associação opcional, cancelamento e armazenamento local. As verificações Android incluem cadastro, edição, situação, associação e cancelamento, além da navegação.
+
+## Etapas 4, 5 e 6
+
+Ao tocar em uma demanda, a tela de detalhes apresenta título, prazo, situação, prioridade, funcionário e observação completa, com uma ação para editar. A lista continua resumida.
+
+A prioridade pode ser baixa, média ou alta, no cadastro e na edição. A versão 4 do banco adiciona esse campo e atribui Média aos registros existentes, preservando os demais dados. A ordenação por prazo continua a mesma.
+
+Ao tocar em um funcionário, uma consulta mostra somente as demandas vinculadas ao seu identificador. A tela informa quando não há vínculos. Abrir detalhes e editar a partir dessa consulta preserva o retorno à lista da pessoa.

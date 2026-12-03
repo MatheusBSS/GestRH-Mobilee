@@ -10,7 +10,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import br.com.gestrh.mobile.dados.modelos.Demanda
 
-@Database(entities = [Demanda::class, Funcionario::class], version = 3, exportSchema = true)
+@Database(entities = [Demanda::class, Funcionario::class], version = 4, exportSchema = true)
 @TypeConverters(ConversoresBanco::class)
 abstract class BancoDeDados : RoomDatabase() {
     abstract fun demandas(): DemandaDao
@@ -30,6 +30,12 @@ abstract class BancoDeDados : RoomDatabase() {
             }
         }
 
+        val MIGRACAO_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE demandas ADD COLUMN prioridade TEXT NOT NULL DEFAULT 'MEDIA'")
+            }
+        }
+
         @Volatile
         private var instancia: BancoDeDados? = null
 
@@ -38,7 +44,7 @@ abstract class BancoDeDados : RoomDatabase() {
                 contexto.applicationContext,
                 BancoDeDados::class.java,
                 "gestrh.db"
-            ).addMigrations(MIGRACAO_1_2, MIGRACAO_2_3).build().also { instancia = it }
+            ).addMigrations(MIGRACAO_1_2, MIGRACAO_2_3, MIGRACAO_3_4).build().also { instancia = it }
         }
     }
 }
