@@ -46,9 +46,9 @@ jobs:
             mkdir -p evidencias
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w -r -e class br.com.gestrh.mobile.apresentacao.NavegacaoPrincipalTest,br.com.gestrh.mobile.apresentacao.FluxoFuncionariosTest br.com.gestrh.mobile.test/androidx.test.runner.AndroidJUnitRunner | tee evidencias/resultado.txt
+            adb shell am instrument -w -r -e class br.com.gestrh.mobile.apresentacao.NavegacaoPrincipalTest,br.com.gestrh.mobile.apresentacao.FluxoFuncionariosTest,br.com.gestrh.mobile.apresentacao.CadastroDemandaTest,br.com.gestrh.mobile.apresentacao.FluxoDemandasTest br.com.gestrh.mobile.test/androidx.test.runner.AndroidJUnitRunner | tee evidencias/resultado.txt
             adb pull /sdcard/Android/data/br.com.gestrh.mobile/files/capturas-navegacao evidencias/ || true
-            grep -q 'OK (4 tests)' evidencias/resultado.txt
+            grep -q 'OK (12 tests)' evidencias/resultado.txt
       - name: Guardar resultado e telas
         if: always()
         uses: actions/upload-artifact@v4

@@ -24,12 +24,14 @@ fun TelaEdicaoDemanda(
     aoVoltar: () -> Unit,
     aoTentarNovamente: () -> Unit,
     funcionarios: EstadoFuncionarios,
-    aoRecarregarFuncionarios: () -> Unit
+    aoRecarregarFuncionarios: () -> Unit,
+    rotuloRetorno: Int = R.string.voltar_inicio
 ) {
     val demanda = edicao.demanda
     if (demanda != null) {
         TelaCadastroDemanda(
             demandaInicial = demanda,
+            rotuloRetorno = rotuloRetorno,
             funcionarios = funcionarios,
             aoRecarregarFuncionarios = aoRecarregarFuncionarios,
             aoSalvar = edicao::salvar,
@@ -51,7 +53,7 @@ fun TelaEdicaoDemanda(
                     CircularProgressIndicator()
                     Text(stringResource(R.string.carregando_demanda))
                 }
-                TextButton(onClick = aoVoltar) { Text(stringResource(R.string.voltar_inicio)) }
+                TextButton(onClick = aoVoltar) { Text(stringResource(rotuloRetorno)) }
             }
         }
     }

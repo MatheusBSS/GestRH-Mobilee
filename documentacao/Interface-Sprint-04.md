@@ -25,3 +25,13 @@ A barra inferior identifica cada área por ícone e texto. A seleção, a busca 
 Os testes NavegacaoPrincipalTest verificam troca de áreas, preservação de busca e filtro, restauração da seleção e retorno dos formulários. FluxoFuncionariosTest usa o destino da barra para abrir funcionários. A compilação dos testes não substitui sua execução no Android.
 
 Não há alteração no banco, nos dados existentes, nas permissões ou na versão publicada nesta etapa.
+
+## Etapas 2 e 3
+
+O painel apresenta indicadores em cartões, o próximo prazo de uma atividade ainda em aberto e uma consulta com quantidade de resultados. Os cartões de demanda destacam título, situação e vencimento; observações longas aparecem resumidas na lista e continuam completas na edição.
+
+Os formulários de cadastro e edição compartilham as seções Dados da atividade, Prazo e acompanhamento e Vínculo com funcionário. As situações se organizam em linhas conforme a largura disponível. As mensagens de sucesso e erro têm destaque e anúncio para leitores de tela. O teclado fecha ao salvar e ao abrir o calendário.
+
+Funcionários passa a usar o cabeçalho e a ação principal padronizados, cartões com inicial do nome e orientação quando a lista está vazia. O retorno após salvar uma demanda identifica a área de origem.
+
+As mudanças preservam os requisitos de campos obrigatórios, associação opcional, cancelamento e armazenamento local. As verificações Android incluem cadastro, edição, situação, associação e cancelamento, além da navegação.

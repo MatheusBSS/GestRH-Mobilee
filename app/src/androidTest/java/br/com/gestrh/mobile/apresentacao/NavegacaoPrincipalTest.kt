@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -45,7 +46,7 @@ class NavegacaoPrincipalTest {
                 AplicativoGestRH(RepositorioDemandas(banco.demandas()), RepositorioFuncionarios(banco.funcionarios()))
             }
         }
-        tela.waitUntil(5_000) { tela.onAllNodesWithTag("busca_demandas").fetchSemanticsNodes().isNotEmpty() }
+        tela.waitUntil(5_000) { tela.onAllNodesWithTag("resumo_demandas").fetchSemanticsNodes().isNotEmpty() }
     }
 
     @After
@@ -59,6 +60,8 @@ class NavegacaoPrincipalTest {
         val instrumentacao = InstrumentationRegistry.getInstrumentation()
         val pasta = File(instrumentacao.targetContext.getExternalFilesDir(null), "capturas-navegacao")
         pasta.mkdirs()
+        instrumentacao.waitForIdleSync()
+        android.os.SystemClock.sleep(300)
         val imagem = requireNotNull(instrumentacao.uiAutomation.takeScreenshot())
         File(pasta, "$nome.png").outputStream().use { imagem.compress(Bitmap.CompressFormat.PNG, 100, it) }
         imagem.recycle()

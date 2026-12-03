@@ -81,13 +81,16 @@ fun AplicativoGestRH(
             }
         }
         key(idEdicao) {
-            TelaEdicaoDemanda(edicao, aoVoltar = { demandaEmEdicao = null },
+            TelaEdicaoDemanda(edicao,
+                rotuloRetorno = if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
+                aoVoltar = { demandaEmEdicao = null },
                 aoTentarNovamente = { edicao.carregar(idEdicao) },
                 funcionarios = estadoFuncionarios, aoRecarregarFuncionarios = funcionarios::carregar)
         }
     } else if (mostrandoCadastro) {
         TelaCadastroDemanda(
             aoSalvar = cadastro::salvar,
+            rotuloRetorno = if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
             funcionarios = estadoFuncionarios,
             aoRecarregarFuncionarios = funcionarios::carregar,
             aoVoltar = { mostrandoCadastro = false },
