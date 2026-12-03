@@ -1,5 +1,6 @@
 package br.com.gestrh.mobile.apresentacao
 
+import br.com.gestrh.mobile.apresentacao.telas.TelaDetalhesDemanda
 import androidx.activity.compose.BackHandler
 import br.com.gestrh.mobile.apresentacao.navegacao.NavegacaoPrincipal
 import br.com.gestrh.mobile.apresentacao.navegacao.SecaoPrincipal
@@ -52,6 +53,7 @@ fun AplicativoGestRH(
     val edicao: EdicaoDemandaViewModel = viewModel { EdicaoDemandaViewModel(fonteDados) }
     var demandaEmEdicao by rememberSaveable { mutableStateOf<Long?>(null) }
     val idEdicao = demandaEmEdicao
+    var demandaDetalhada by rememberSaveable { mutableStateOf<Long?>(null) }
 
     var secao by rememberSaveable { mutableStateOf(SecaoPrincipal.INICIO) }
     var cadastrandoFuncionario by rememberSaveable { mutableStateOf(false) }
@@ -62,7 +64,7 @@ fun AplicativoGestRH(
     val funcionarios: FuncionariosViewModel = viewModel { FuncionariosViewModel(fonteFuncionarios) }
     val estadoFuncionarios by funcionarios.estado.collectAsStateWithLifecycle()
 
-    BackHandler(enabled = !mostrandoCadastro && idEdicao == null && !cadastrandoFuncionario && secao != SecaoPrincipal.INICIO) {
+    BackHandler(enabled = !mostrandoCadastro && demandaDetalhada == null && idEdicao == null && !cadastrandoFuncionario && secao != SecaoPrincipal.INICIO) {
         secao = SecaoPrincipal.INICIO
     }
 
@@ -83,10 +85,16 @@ fun AplicativoGestRH(
         key(idEdicao) {
             TelaEdicaoDemanda(edicao,
                 rotuloRetorno = if (secao == SecaoPrincipal.DEMANDAS) R.string.voltar_demandas else R.string.voltar_inicio,
-                aoVoltar = { demandaEmEdicao = null },
+                aoVoltar = { demandaEmEdicao = null; demandaDetalhada = null },
                 aoTentarNovamente = { edicao.carregar(idEdicao) },
                 funcionarios = estadoFuncionarios, aoRecarregarFuncionarios = funcionarios::carregar)
         }
+    } else if (demandaDetalhada != null) {
+        val demanda = estadoLista.demandas.firstOrNull { it.id == demandaDetalhada }
+        TelaDetalhesDemanda(demanda, estadoFuncionarios.funcionarios.firstOrNull { it.id == demanda?.funcionarioId }?.nome,
+            estadoLista.carregando, estadoLista.falhou, hoje,
+            aoEditar = { demanda?.let { edicao.carregar(it.id); demandaEmEdicao = it.id } },
+            aoVoltar = { demandaDetalhada = null }, aoTentarNovamente = lista::carregar)
     } else if (mostrandoCadastro) {
         TelaCadastroDemanda(
             aoSalvar = cadastro::salvar,
@@ -119,8 +127,7 @@ fun AplicativoGestRH(
                     exibirResumo = secao == SecaoPrincipal.INICIO,
                     exibirAtalhoFuncionarios = false,
                     aoEditarDemanda = { id ->
-                        edicao.carregar(id)
-                        demandaEmEdicao = id
+                        demandaDetalhada = id
                     },
                     aoNovaDemanda = {
                         cadastro.iniciarCadastro()

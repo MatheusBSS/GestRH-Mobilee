@@ -86,4 +86,9 @@
     <string name="funcionarios_descricao">Pessoas que podem ser associadas às demandas.</string>
     <string name="convite_funcionarios">Toque em Novo funcionário para cadastrar a primeira pessoa.</string>
     <string name="voltar_demandas">Voltar às demandas</string>
+    <string name="detalhes_demanda">Detalhes da demanda</string>
+    <string name="detalhes_descricao">Confira as informações completas da atividade.</string>
+    <string name="observacoes">Observações</string>
+    <string name="sem_observacoes">Nenhuma observação registrada.</string>
+    <string name="voltar_lista">Voltar à lista</string>
 </resources>
