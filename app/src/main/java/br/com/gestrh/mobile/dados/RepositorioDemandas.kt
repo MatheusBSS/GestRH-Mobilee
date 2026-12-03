@@ -1,6 +1,7 @@
 package br.com.gestrh.mobile.dados
 
 import br.com.gestrh.mobile.dados.banco.DemandaDao
+import br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda
 import br.com.gestrh.mobile.dados.modelos.Demanda
 import br.com.gestrh.mobile.dados.modelos.SituacaoDemanda
 import java.time.LocalDate
@@ -18,10 +19,11 @@ class RepositorioDemandas(private val consultas: DemandaDao) {
         observacao: String,
         situacao: SituacaoDemanda? = null,
         funcionarioId: Long? = null,
-        atualizarVinculo: Boolean = false
+        atualizarVinculo: Boolean = false,
+        prioridade: PrioridadeDemanda? = null
     ) {
         require(titulo.isNotBlank()) { "Informe o título da demanda." }
-        check(consultas.editar(id, titulo.trim(), prazo, observacao.trim(), situacao?.name, funcionarioId, atualizarVinculo) == 1) {
+        check(consultas.editar(id, titulo.trim(), prazo, observacao.trim(), situacao?.name, funcionarioId, atualizarVinculo, prioridade?.name) == 1) {
             "A demanda não está mais disponível."
         }
     }
@@ -31,7 +33,8 @@ class RepositorioDemandas(private val consultas: DemandaDao) {
         prazo: LocalDate,
         observacao: String = "",
         situacao: SituacaoDemanda = SituacaoDemanda.PENDENTE,
-        funcionarioId: Long? = null
+        funcionarioId: Long? = null,
+        prioridade: PrioridadeDemanda = PrioridadeDemanda.MEDIA
     ): Long {
         val tituloAjustado = titulo.trim()
         require(tituloAjustado.isNotEmpty()) { "Informe o título da demanda." }
@@ -41,7 +44,8 @@ class RepositorioDemandas(private val consultas: DemandaDao) {
                 prazo = prazo,
                 observacao = observacao.trim(),
                 situacao = situacao,
-                funcionarioId = funcionarioId
+                funcionarioId = funcionarioId,
+                prioridade = prioridade
             )
         )
     }

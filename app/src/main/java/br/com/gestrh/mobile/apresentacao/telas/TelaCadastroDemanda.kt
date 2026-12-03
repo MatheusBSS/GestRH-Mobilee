@@ -40,13 +40,14 @@ import br.com.gestrh.mobile.R
 import br.com.gestrh.mobile.apresentacao.tema.TemaGestRH
 import br.com.gestrh.mobile.dados.modelos.Demanda
 import br.com.gestrh.mobile.dados.modelos.SituacaoDemanda
+import br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TelaCadastroDemanda(
-    aoSalvar: (String, LocalDate, String, SituacaoDemanda, Long?) -> Unit,
+    aoSalvar: (String, LocalDate, String, SituacaoDemanda, Long?, PrioridadeDemanda) -> Unit,
     aoVoltar: () -> Unit,
     salvando: Boolean = false,
     salvo: Boolean = false,
@@ -61,6 +62,7 @@ fun TelaCadastroDemanda(
     var prazoEmDias by rememberSaveable { mutableStateOf<Long?>(demandaInicial?.prazo?.toEpochDay()) }
     var situacaoEscolhida by rememberSaveable { mutableStateOf((demandaInicial?.situacao ?: SituacaoDemanda.PENDENTE).name) }
     var funcionarioId by rememberSaveable { mutableStateOf(demandaInicial?.funcionarioId) }
+    var prioridade by rememberSaveable { mutableStateOf(demandaInicial?.prioridade ?: PrioridadeDemanda.MEDIA) }
     var tentouSalvar by rememberSaveable { mutableStateOf(false) }
     val contexto = LocalContext.current
     val foco = LocalFocusManager.current
@@ -140,6 +142,14 @@ fun TelaCadastroDemanda(
             }
             }
             SecaoFormulario(stringResource(R.string.vinculo_atividade)) {
+            Text(stringResource(R.string.prioridade), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PrioridadeDemanda.entries.forEach { opcao ->
+                    androidx.compose.material3.FilterChip(selected = prioridade == opcao,
+                        onClick = { prioridade = opcao }, enabled = editavel,
+                        label = { Text(stringResource(rotuloPrioridade(opcao))) })
+                }
+            }
             SeletorFuncionario(
                 estado = funcionarios, selecionado = funcionarioId,
                 habilitado = editavel, aoSelecionar = { funcionarioId = it },
@@ -158,7 +168,7 @@ fun TelaCadastroDemanda(
                         teclado?.hide()
                         tentouSalvar = true
                         if (titulo.isNotBlank() && prazo != null) {
-                            aoSalvar(titulo, prazo, observacao, SituacaoDemanda.valueOf(situacaoEscolhida), funcionarioId)
+                            aoSalvar(titulo, prazo, observacao, SituacaoDemanda.valueOf(situacaoEscolhida), funcionarioId, prioridade)
                         }
                     }
                 ) {
@@ -175,5 +185,5 @@ fun TelaCadastroDemanda(
 @Preview(showBackground = true, locale = "pt-rBR")
 @Composable
 private fun PreviaCadastroDemanda() {
-    TemaGestRH { TelaCadastroDemanda(aoSalvar = { _, _, _, _, _ -> }, aoVoltar = {}) }
+    TemaGestRH { TelaCadastroDemanda(aoSalvar = { _, _, _, _, _, _ -> }, aoVoltar = {}) }
 }

@@ -34,6 +34,8 @@ fun TelaDetalhesDemanda(demanda: Demanda?, nomeFuncionario: String?, carregando:
                 demanda == null -> MensagemFormulario(stringResource(R.string.falha_carregar_demanda), erro = true)
                 else -> {
                     SecaoFormulario(demanda.titulo) {
+                        Text(stringResource(R.string.prioridade_valor, stringResource(rotuloPrioridade(demanda.prioridade))),
+                            color = if (demanda.prioridade == br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda.ALTA) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(stringResource(R.string.prazo_selecionado, demanda.prazo.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))))
                         Text(stringResource(R.string.situacao_lista, when (demanda.situacao.name) {
                             "CONCLUIDA" -> stringResource(R.string.situacao_concluida)

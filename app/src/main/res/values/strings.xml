@@ -91,4 +91,9 @@
     <string name="observacoes">Observações</string>
     <string name="sem_observacoes">Nenhuma observação registrada.</string>
     <string name="voltar_lista">Voltar à lista</string>
+    <string name="prioridade">Prioridade</string>
+    <string name="prioridade_baixa">Baixa</string>
+    <string name="prioridade_media">Média</string>
+    <string name="prioridade_alta">Alta</string>
+    <string name="prioridade_valor">Prioridade: %1$s</string>
 </resources>

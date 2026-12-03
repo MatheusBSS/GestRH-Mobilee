@@ -189,6 +189,8 @@ private fun CartaoDemanda(demanda: Demanda, hoje: LocalDate, nomeFuncionario: St
     OutlinedCard(colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface), onClick = aoEditar, modifier = Modifier.fillMaxWidth().testTag("demanda_${demanda.id}")) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(demanda.titulo, style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.prioridade_valor, stringResource(rotuloPrioridade(demanda.prioridade))),
+                            color = if (demanda.prioridade == br.com.gestrh.mobile.dados.modelos.PrioridadeDemanda.ALTA) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
             if (demanda.estaVencida(hoje)) {
                 Text(stringResource(R.string.demanda_vencida), color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.labelLarge)

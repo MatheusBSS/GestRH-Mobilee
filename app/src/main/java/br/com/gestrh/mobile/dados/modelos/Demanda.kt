@@ -1,5 +1,6 @@
 package br.com.gestrh.mobile.dados.modelos
 
+import androidx.room.ColumnInfo
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.Entity
@@ -22,5 +23,7 @@ data class Demanda(
     val prazo: LocalDate,
     val observacao: String = "",
     val situacao: SituacaoDemanda = SituacaoDemanda.PENDENTE,
-    val funcionarioId: Long? = null
+    val funcionarioId: Long? = null,
+    @ColumnInfo(defaultValue = "'MEDIA'")
+    val prioridade: PrioridadeDemanda = PrioridadeDemanda.MEDIA
 )
