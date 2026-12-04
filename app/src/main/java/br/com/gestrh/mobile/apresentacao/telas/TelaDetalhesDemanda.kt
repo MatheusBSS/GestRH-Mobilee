@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun TelaDetalhesDemanda(demanda: Demanda?, nomeFuncionario: String?, carregando: Boolean,
     falhou: Boolean, hoje: LocalDate, aoEditar: () -> Unit, aoVoltar: () -> Unit,
-    aoTentarNovamente: () -> Unit) {
+    aoTentarNovamente: () -> Unit, exclusao: @Composable (String) -> Unit = {}) {
     BackHandler(onBack = aoVoltar)
     Scaffold { espaco ->
         Column(Modifier.fillMaxSize().padding(espaco).verticalScroll(rememberScrollState()).padding(24.dp),
@@ -52,6 +52,7 @@ fun TelaDetalhesDemanda(demanda: Demanda?, nomeFuncionario: String?, carregando:
                         Text(demanda.observacao.ifBlank { stringResource(R.string.sem_observacoes) })
                     }
                     BotaoPrincipal(stringResource(R.string.editar_demanda), aoEditar)
+                    exclusao(demanda.titulo)
                 }
             }
             TextButton(onClick = aoVoltar, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.voltar_lista)) }

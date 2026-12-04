@@ -98,4 +98,12 @@
     <string name="prioridade_valor">Prioridade: %1$s</string>
     <string name="demandas_funcionario">Demandas vinculadas a esta pessoa</string>
     <string name="sem_demandas_funcionario">Nenhuma demanda vinculada a este funcionário.</string>
+    <string name="excluir_demanda">Excluir demanda</string>
+    <string name="excluir_funcionario">Excluir funcionário</string>
+    <string name="confirmar_exclusao">Confirmar exclusão</string>
+    <string name="aviso_excluir_demanda">Excluir “%1$s”? Esta ação não pode ser desfeita.</string>
+    <string name="aviso_excluir_funcionario">Excluir “%1$s”? As demandas serão mantidas, mas ficarão sem vínculo com esta pessoa. Esta ação não pode ser desfeita.</string>
+    <string name="erro_exclusao">Não foi possível excluir. Tente novamente.</string>
+    <string name="excluindo">Excluindo…</string>
+    <string name="excluir_confirmar">Sim, excluir</string>
 </resources>

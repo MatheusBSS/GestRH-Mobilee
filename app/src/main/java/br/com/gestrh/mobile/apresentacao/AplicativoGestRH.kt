@@ -2,6 +2,7 @@ package br.com.gestrh.mobile.apresentacao
 
 import br.com.gestrh.mobile.apresentacao.telas.TelaDetalhesDemanda
 import br.com.gestrh.mobile.apresentacao.telas.TelaDemandasFuncionario
+import br.com.gestrh.mobile.apresentacao.componentes.ExcluirRegistro
 import androidx.activity.compose.BackHandler
 import br.com.gestrh.mobile.apresentacao.navegacao.NavegacaoPrincipal
 import br.com.gestrh.mobile.apresentacao.navegacao.SecaoPrincipal
@@ -65,6 +66,16 @@ fun AplicativoGestRH(
     }
     val funcionarios: FuncionariosViewModel = viewModel { FuncionariosViewModel(fonteFuncionarios) }
     val estadoFuncionarios by funcionarios.estado.collectAsStateWithLifecycle()
+    val exclusao: ExclusaoViewModel = viewModel { ExclusaoViewModel(fonteDados, fonteFuncionarios) }
+    LaunchedEffect(exclusao.concluida) {
+        exclusao.concluida?.let {
+            demandaDetalhada = null
+            demandaEmEdicao = null
+            if (it == "funcionario") funcionarioConsultado = null
+            exclusao.limpar()
+        }
+    }
+
 
     BackHandler(enabled = !mostrandoCadastro && funcionarioConsultado == null && demandaDetalhada == null && idEdicao == null && !cadastrandoFuncionario && secao != SecaoPrincipal.INICIO) {
         secao = SecaoPrincipal.INICIO
@@ -96,7 +107,9 @@ fun AplicativoGestRH(
         TelaDetalhesDemanda(demanda, estadoFuncionarios.funcionarios.firstOrNull { it.id == demanda?.funcionarioId }?.nome,
             estadoLista.carregando, estadoLista.falhou, hoje,
             aoEditar = { demanda?.let { edicao.carregar(it.id); demandaEmEdicao = it.id } },
-            aoVoltar = { demandaDetalhada = null }, aoTentarNovamente = lista::carregar)
+            aoVoltar = { if (!exclusao.executando) demandaDetalhada = null }, aoTentarNovamente = lista::carregar,
+            exclusao = { nome -> ExcluirRegistro(nome, false, exclusao.executando, exclusao.erro,
+                aoConfirmar = { demandaDetalhada?.let { exclusao.excluir(it, false) } }, aoLimpar = exclusao::limpar) })
     } else if (mostrandoCadastro) {
         TelaCadastroDemanda(
             aoSalvar = cadastro::salvar,
@@ -111,7 +124,9 @@ fun AplicativoGestRH(
     } else if (funcionarioConsultado != null) {
         TelaDemandasFuncionario(requireNotNull(funcionarioConsultado), estadoFuncionarios, estadoLista, hoje,
             aoAbrir = { demandaDetalhada = it }, aoVoltar = { funcionarioConsultado = null },
-            aoRecarregar = { lista.carregar(); funcionarios.carregar() })
+            aoRecarregar = { lista.carregar(); funcionarios.carregar() },
+            exclusao = { nome -> ExcluirRegistro(nome, true, exclusao.executando, exclusao.erro,
+                aoConfirmar = { funcionarioConsultado?.let { exclusao.excluir(it, true) } }, aoLimpar = exclusao::limpar) })
     } else {
         NavegacaoPrincipal(secao = secao, aoSelecionar = { secao = it }) {
             when (secao) {
