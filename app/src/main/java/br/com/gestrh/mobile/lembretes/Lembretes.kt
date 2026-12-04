@@ -39,7 +39,7 @@ object Lembretes {
     }
 
     @Synchronized fun definirAtivo(contexto: Context, ativo: Boolean) {
-        preferencias(contexto).edit().putBoolean("ativo", ativo).remove("ultimoDia").apply()
+        preferencias(contexto).edit().putBoolean("ativo", ativo).apply()
         if (ativo) agendarSeAtivo(contexto) else {
             WorkManager.getInstance(contexto).cancelUniqueWork(TRABALHO)
             limparAviso(contexto)
@@ -66,6 +66,7 @@ object Lembretes {
             .setContentText(contexto.getString(R.string.aviso_prazo_texto))
             .setContentIntent(abrir).setAutoCancel(true).setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build()
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(contexto, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         try {
             gerente.notify(NOTIFICACAO, aviso)
             preferencias(contexto).edit().putString("ultimoDia", hoje.toString()).apply()

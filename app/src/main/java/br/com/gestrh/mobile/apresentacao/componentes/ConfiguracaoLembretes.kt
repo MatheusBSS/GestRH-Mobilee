@@ -9,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -21,6 +23,7 @@ import br.com.gestrh.mobile.lembretes.Lembretes
 
 @Composable
 fun ConfiguracaoLembretes() {
+    val rotulo = stringResource(R.string.ativar_lembretes)
     val contexto = LocalContext.current
     var ativo by remember { mutableStateOf(Lembretes.ativo(contexto)) }
     var permitido by remember { mutableStateOf(Lembretes.permitido(contexto)) }
@@ -42,7 +45,7 @@ fun ConfiguracaoLembretes() {
         Text(stringResource(R.string.lembretes_explicacao))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(stringResource(R.string.ativar_lembretes), Modifier.weight(1f).padding(top = 12.dp))
-            Switch(checked = ativo, onCheckedChange = { novo ->
+            Switch(modifier = Modifier.semantics { contentDescription = rotulo }, checked = ativo, onCheckedChange = { novo ->
                 if (novo && Build.VERSION.SDK_INT >= 33 && !permitido) permissao.launch(Manifest.permission.POST_NOTIFICATIONS)
                 else { Lembretes.definirAtivo(contexto, novo); ativo = novo }
             })

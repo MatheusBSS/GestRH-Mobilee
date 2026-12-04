@@ -43,3 +43,11 @@ Ao tocar em uma demanda, a tela de detalhes apresenta título, prazo, situação
 A prioridade pode ser baixa, média ou alta, no cadastro e na edição. A versão 4 do banco adiciona esse campo e atribui Média aos registros existentes, preservando os demais dados. A ordenação por prazo continua a mesma.
 
 Ao tocar em um funcionário, uma consulta mostra somente as demandas vinculadas ao seu identificador. A tela informa quando não há vínculos. Abrir detalhes e editar a partir dessa consulta preserva o retorno à lista da pessoa.
+
+## Etapas 7, 8 e 9
+
+A exclusão é solicitada nos detalhes da demanda ou na consulta de um funcionário. A confirmação identifica o registro e permite cancelar. Excluir um funcionário preserva as demandas e remove somente o vínculo. A interface bloqueia confirmações repetidas durante a operação e oferece nova tentativa em caso de falha.
+
+Os lembretes ficam desativados inicialmente. Em Configurações, a pessoa pode ativá-los e conceder a permissão de notificações no Android. O WorkManager verifica periodicamente atividades não concluídas com prazo até amanhã, incluindo vencidas. É enviado no máximo um aviso por dia, sem horário exato: o Android pode adiar a execução por economia de bateria. Desativar cancela o trabalho e o aviso. As notificações não mostram nomes, títulos ou observações.
+
+O backup é um arquivo JSON escolhido pelo seletor de arquivos do Android. Inclui versão do formato, versão do banco, data de exportação, identificadores, funcionários, demandas, prazos, situações, prioridades e vínculos. A leitura usa uma transação para produzir uma cópia consistente. A exportação não remove nem altera dados. O arquivo não é criptografado e deve ser guardado em local protegido. Não há envio automático nem permissão ampla de armazenamento. A restauração continua reservada à etapa 10.

@@ -113,4 +113,12 @@
     <string name="abrir_permissoes">Configurar notificações no Android</string>
     <string name="aviso_prazo_titulo">Confira os prazos do GestRH</string>
     <string name="aviso_prazo_texto">Há atividades que precisam de atenção. Abra o aplicativo para consultar.</string>
+    <string name="backup_titulo">Cópia de segurança</string>
+    <string name="backup_descricao">Exporte demandas e funcionários em um arquivo JSON. A restauração será disponibilizada na próxima etapa.</string>
+    <string name="backup_exportar">Exportar backup</string>
+    <string name="backup_exportando">Exportando…</string>
+    <string name="backup_sucesso">Backup salvo no local escolhido.</string>
+    <string name="backup_erro">Não foi possível concluir o backup. O arquivo pode estar incompleto; descarte-o e tente novamente.</string>
+    <string name="backup_cuidado">O arquivo inclui nomes e observações, sem criptografia. Escolha um local protegido. Nenhum arquivo é enviado automaticamente.</string>
+    <string name="backup_local">Escolher local</string>
 </resources>
