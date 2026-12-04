@@ -50,6 +50,10 @@ fun AplicativoGestRH(
     var busca by rememberSaveable { mutableStateOf("") }
     var filtro by rememberSaveable { mutableStateOf(FiltroDemandas.TODAS) }
     val hoje = lembrarDataAtual()
+    LaunchedEffect(estadoLista.demandas, estadoLista.carregando, estadoLista.falhou, hoje) {
+        if (!estadoLista.carregando && !estadoLista.falhou && !br.com.gestrh.mobile.lembretes.precisaLembrete(estadoLista.demandas, hoje))
+            br.com.gestrh.mobile.lembretes.Lembretes.limparAviso(contexto)
+    }
     var mostrandoCadastro by rememberSaveable { mutableStateOf(false) }
 
     val edicao: EdicaoDemandaViewModel = viewModel { EdicaoDemandaViewModel(fonteDados) }
