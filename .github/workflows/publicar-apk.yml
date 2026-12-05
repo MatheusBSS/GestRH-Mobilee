@@ -49,9 +49,9 @@ jobs:
       - name: Preparar download
         run: |
           mkdir -p entrega
-          cp app/build/outputs/apk/debug/app-debug.apk entrega/GestRH-Mobile-0.4.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk entrega/GestRH-Mobile-0.4.1.apk
           cd entrega
-          sha256sum GestRH-Mobile-0.4.0.apk > SHA256SUMS.txt
+          sha256sum GestRH-Mobile-0.4.1.apk > SHA256SUMS.txt
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
@@ -86,12 +86,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           COMMIT: ${{ github.sha }}
-          TAG: v0.4.0-sprint04.${{ github.run_number }}
+          TAG: v0.4.1-sprint04.${{ github.run_number }}
         run: |
           cat > notas.md <<'NOTAS'
-          Entrega acadêmica da Sprint 04 (0.4.0): navegação e telas renovadas, detalhes das demandas, prioridades, consulta por funcionário, exclusão com confirmação, lembretes opcionais, exportação e restauração de backup JSON. Inclui os recursos das sprints anteriores.
+          Entrega acadêmica da Sprint 04 (0.4.1), agora com ícone próprio do GestRH: navegação e telas renovadas, detalhes das demandas, prioridades, consulta por funcionário, exclusão com confirmação, lembretes opcionais, exportação e restauração de backup JSON. Inclui os recursos das sprints anteriores.
 
-          Baixe GestRH-Mobile-0.4.0.apk abaixo e abra no Android 8.0 ou superior. Se solicitado, permita a instalação pelo navegador utilizado. O arquivo SHA256SUMS.txt permite conferir a integridade do download.
+          Baixe GestRH-Mobile-0.4.1.apk abaixo e abra no Android 8.0 ou superior. Se solicitado, permita a instalação pelo navegador utilizado. O arquivo SHA256SUMS.txt permite conferir a integridade do download.
 
           Esta publicação só ocorre após compilação, Android Lint, testes unitários e execução de toda a suíte instrumentada no emulador API 35. Os resultados estão no GitHub Actions. A avaliação da parceira e o teste desta versão no celular real continuam pendentes; não são substituídos pelos testes automatizados.
 
@@ -103,7 +103,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo 'A versão desta execução já existe; nenhum arquivo será substituído.'
           else
-            gh release create "$TAG" entrega/GestRH-Mobile-0.4.0.apk entrega/SHA256SUMS.txt \
-              --target "$COMMIT" --title 'GestRH Mobile 0.4.0 — Entrega da Sprint 04' \
+            gh release create "$TAG" entrega/GestRH-Mobile-0.4.1.apk entrega/SHA256SUMS.txt \
+              --target "$COMMIT" --title 'GestRH Mobile 0.4.1 — Entrega da Sprint 04' \
               --notes-file notas.md --prerelease
           fi

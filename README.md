@@ -6,12 +6,12 @@ Projeto da disciplina **Programação Mobile Aplicada**, do curso de Análise e 
 
 ## Baixar o aplicativo
 
-A entrega da **Sprint 04 é a versão 0.4.0**, compatível com Android 8.0 ou superior.
+A entrega da **Sprint 04 é a versão 0.4.1**, compatível com Android 8.0 ou superior.
 
 **[Abrir downloads do GestRH Mobile](https://github.com/MatheusBSS/GestRH-Mobilee/releases)**
 
-1. Abra a versão com o título **GestRH Mobile 0.4.0 — Entrega da Sprint 04**.
-2. Em **Assets**, baixe **GestRH-Mobile-0.4.0.apk**. Os arquivos “Source code” são o código-fonte, não o instalador.
+1. Abra a versão com o título **GestRH Mobile 0.4.1 — Entrega da Sprint 04**.
+2. Em **Assets**, baixe **GestRH-Mobile-0.4.1.apk**. Os arquivos “Source code” são o código-fonte, não o instalador.
 3. Abra o APK no celular. Se solicitado, permita a instalação pelo navegador ou gerenciador utilizado.
 4. Toque em **Instalar** e depois em **Abrir**. Não é necessário Android Studio.
 
@@ -53,7 +53,7 @@ A publicação exige os testes definidos no [GitHub Actions](https://github.com/
 
 Os testes cobrem cadastro, consulta, edição, persistência, migrações, prioridades, vínculos, exclusão, navegação, notificações e backup. A restauração tem cenários de confirmação, cancelamento, arquivo vazio, dados inválidos, limite de tamanho, falha durante gravação e reabertura do banco.
 
-**A avaliação da versão 0.4.0 pela parceira e sua execução no celular real continuam pendentes.** A aprovação relatada para a versão 0.2.0 em 25/10/2026 não é tratada como aprovação desta versão. Consulte o [roteiro final](documentacao/Testes-Sprint-04.md).
+**A avaliação da versão 0.4.1 pela parceira e sua execução no celular real continuam pendentes.** A aprovação relatada para a versão 0.2.0 em 25/10/2026 não é tratada como aprovação desta versão. Consulte o [roteiro final](documentacao/Testes-Sprint-04.md).
 
 ## Abrir e executar o projeto
 
@@ -84,7 +84,7 @@ Os textos ficam em `app/src/main/res/values/strings.xml`. Os testes estão em `a
 
 ## Histórico do projeto
 
-Os documentos das sprints anteriores foram preservados como registros de cada etapa. Eventuais pendências descritas neles devem ser interpretadas na data daquele ciclo, e não como o estado atual da versão 0.4.0.
+Os documentos das sprints anteriores foram preservados como registros de cada etapa. Eventuais pendências descritas neles devem ser interpretadas na data daquele ciclo, e não como o estado atual da versão 0.4.1.
 
 - [Sprint 01](documentacao/Sprint-01.md) e [seu roteiro de testes](documentacao/Testes-Sprint-01.md).
 - [Roteiro da Sprint 03](documentacao/Testes-Sprint-03.md).
