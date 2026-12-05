@@ -52,6 +52,7 @@ class RestauracaoBackupTest {
         val original = banco.demandas().listarParaBackup()
         val invalidos = mutableListOf("{", "[]", exemplo() + " lixo")
         fun alterar(acao: (JSONObject) -> Unit) { val json = JSONObject(exemplo()); acao(json); invalidos.add(json.toString()) }
+        alterar { it.put("criadoEm", "+1000000000-12-31T23:59:59.999999999Z") }
         alterar { it.put("versaoFormato", 2) }
         alterar { it.put("versaoBanco", 999) }
         alterar { it.put("aplicativo", "outro") }

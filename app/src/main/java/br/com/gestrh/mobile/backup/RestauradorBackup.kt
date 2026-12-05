@@ -75,6 +75,7 @@ private fun JSONArray.objetos(): List<JSONObject> {
     return (0 until length()).map { getJSONObject(it) }
 }
 private fun validarRegistros(conteudo: ConteudoBackup) {
+    require(conteudo.criadoEm >= Instant.parse("0001-01-02T00:00:00Z") && conteudo.criadoEm <= Instant.parse("9999-12-30T00:00:00Z"))
     val pessoas = conteudo.funcionarios
     val demandas = conteudo.demandas
     require(pessoas.size <= 50000 && demandas.size <= 50000)
