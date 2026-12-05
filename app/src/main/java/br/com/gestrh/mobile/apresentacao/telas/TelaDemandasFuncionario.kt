@@ -18,7 +18,7 @@ import java.time.LocalDate
 
 @Composable
 fun TelaDemandasFuncionario(id: Long, funcionarios: EstadoFuncionarios, estado: EstadoListaDemandas,
-    hoje: LocalDate, aoAbrir: (Long) -> Unit, aoVoltar: () -> Unit, aoRecarregar: () -> Unit) {
+    hoje: LocalDate, aoAbrir: (Long) -> Unit, aoVoltar: () -> Unit, aoRecarregar: () -> Unit, exclusao: @Composable (String) -> Unit = {}) {
     val funcionario = funcionarios.funcionarios.firstOrNull { it.id == id }
     val demandas = estado.demandas.filter { it.funcionarioId == id }.sortedWith(compareBy({ it.prazo }, { it.id }))
     BackHandler(onBack = aoVoltar)
@@ -29,6 +29,7 @@ fun TelaDemandasFuncionario(id: Long, funcionarios: EstadoFuncionarios, estado: 
                 CabecalhoTela(funcionario?.nome ?: stringResource(R.string.funcionarios),
                     stringResource(R.string.demandas_funcionario))
                 TextButton(onClick = aoVoltar) { Text(stringResource(R.string.voltar_funcionarios)) }
+                if (funcionario != null && !funcionarios.falhou && !funcionarios.carregando) exclusao(funcionario.nome)
             }
             when {
                 estado.carregando || funcionarios.carregando -> item { CircularProgressIndicator() }

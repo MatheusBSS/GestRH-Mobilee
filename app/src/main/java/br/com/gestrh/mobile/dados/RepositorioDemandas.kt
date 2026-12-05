@@ -8,6 +8,10 @@ import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
 class RepositorioDemandas(private val consultas: DemandaDao) {
+    suspend fun excluir(id: Long) {
+        check(consultas.excluir(id) == 1) { "O registro não está mais disponível." }
+    }
+
     fun observarDemandas(): Flow<List<Demanda>> = consultas.observarTodas()
 
     suspend fun buscarDemanda(id: Long): Demanda? = consultas.buscarPorId(id)

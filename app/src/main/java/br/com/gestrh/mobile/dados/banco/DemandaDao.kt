@@ -9,6 +9,12 @@ import java.time.LocalDate
 
 @Dao
 interface DemandaDao {
+    @Query("SELECT * FROM demandas ORDER BY id")
+    suspend fun listarParaBackup(): List<Demanda>
+
+    @Query("DELETE FROM demandas WHERE id = :id")
+    suspend fun excluir(id: Long): Int
+
     @Insert
     suspend fun inserir(demanda: Demanda): Long
 

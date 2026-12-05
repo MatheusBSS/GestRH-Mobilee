@@ -10,6 +10,7 @@ import br.com.gestrh.mobile.apresentacao.tema.TemaGestRH
 class AtividadePrincipal : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        br.com.gestrh.mobile.lembretes.Lembretes.agendarSeAtivo(this)
         enableEdgeToEdge()
         setContent {
             TemaGestRH {

@@ -8,6 +8,12 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FuncionarioDao {
+    @Query("SELECT * FROM funcionarios ORDER BY id")
+    suspend fun listarParaBackup(): List<Funcionario>
+
+    @Query("DELETE FROM funcionarios WHERE id = :id")
+    suspend fun excluir(id: Long): Int
+
     @Insert
     suspend fun inserir(funcionario: Funcionario): Long
 

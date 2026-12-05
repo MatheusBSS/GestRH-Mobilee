@@ -98,4 +98,27 @@
     <string name="prioridade_valor">Prioridade: %1$s</string>
     <string name="demandas_funcionario">Demandas vinculadas a esta pessoa</string>
     <string name="sem_demandas_funcionario">Nenhuma demanda vinculada a este funcionário.</string>
+    <string name="excluir_demanda">Excluir demanda</string>
+    <string name="excluir_funcionario">Excluir funcionário</string>
+    <string name="confirmar_exclusao">Confirmar exclusão</string>
+    <string name="aviso_excluir_demanda">Excluir “%1$s”? Esta ação não pode ser desfeita.</string>
+    <string name="aviso_excluir_funcionario">Excluir “%1$s”? As demandas serão mantidas, mas ficarão sem vínculo com esta pessoa. Esta ação não pode ser desfeita.</string>
+    <string name="erro_exclusao">Não foi possível excluir. Tente novamente.</string>
+    <string name="excluindo">Excluindo…</string>
+    <string name="excluir_confirmar">Sim, excluir</string>
+    <string name="lembretes_prazos">Lembretes de prazos</string>
+    <string name="lembretes_explicacao">Receba um aviso por dia quando houver atividades não concluídas vencidas ou com prazo até amanhã. A verificação ocorre periodicamente, sem horário exato, conforme as condições de bateria do Android.</string>
+    <string name="ativar_lembretes">Ativar lembretes</string>
+    <string name="lembretes_bloqueados">Os avisos estão bloqueados pelo Android. Libere as notificações nas configurações do aparelho.</string>
+    <string name="abrir_permissoes">Configurar notificações no Android</string>
+    <string name="aviso_prazo_titulo">Confira os prazos do GestRH</string>
+    <string name="aviso_prazo_texto">Há atividades que precisam de atenção. Abra o aplicativo para consultar.</string>
+    <string name="backup_titulo">Cópia de segurança</string>
+    <string name="backup_descricao">Exporte demandas e funcionários em um arquivo JSON. A restauração será disponibilizada na próxima etapa.</string>
+    <string name="backup_exportar">Exportar backup</string>
+    <string name="backup_exportando">Exportando…</string>
+    <string name="backup_sucesso">Backup salvo no local escolhido.</string>
+    <string name="backup_erro">Não foi possível concluir o backup. O arquivo pode estar incompleto; descarte-o e tente novamente.</string>
+    <string name="backup_cuidado">O arquivo inclui nomes e observações, sem criptografia. Escolha um local protegido. Nenhum arquivo é enviado automaticamente.</string>
+    <string name="backup_local">Escolher local</string>
 </resources>

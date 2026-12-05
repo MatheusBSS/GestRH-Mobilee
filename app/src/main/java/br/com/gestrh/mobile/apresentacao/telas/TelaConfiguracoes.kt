@@ -37,6 +37,8 @@ fun TelaConfiguracoes() {
                     }
                 }
             }
+            item { br.com.gestrh.mobile.apresentacao.componentes.ConfiguracaoLembretes() }
+            item { br.com.gestrh.mobile.apresentacao.componentes.ConfiguracaoBackup() }
             item {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.home_subtitle), color = MaterialTheme.colorScheme.onSurfaceVariant)
