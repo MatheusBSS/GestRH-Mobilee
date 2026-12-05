@@ -21,6 +21,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verificar_android:
+    uses: ./.github/workflows/testar-navegacao.yml
+
   compilar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -66,7 +69,7 @@ jobs:
           if-no-files-found: ignore
 
   publicar:
-    needs: compilar
+    needs: [compilar, verificar_android]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5

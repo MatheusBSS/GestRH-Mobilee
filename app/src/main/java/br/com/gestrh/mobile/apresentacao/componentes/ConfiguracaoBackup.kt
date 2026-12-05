@@ -15,9 +15,9 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun ConfiguracaoBackup() {
+fun ConfiguracaoBackup(modelo: BackupViewModel? = null) {
     val contexto = LocalContext.current.applicationContext
-    val backup: BackupViewModel = viewModel { BackupViewModel(ExportadorBackup(BancoDeDados.obter(contexto), contexto.contentResolver), RestauradorBackup(BancoDeDados.obter(contexto), contexto.contentResolver)) }
+    val backup: BackupViewModel = modelo ?: viewModel { BackupViewModel(ExportadorBackup(BancoDeDados.obter(contexto), contexto.contentResolver), RestauradorBackup(BancoDeDados.obter(contexto), contexto.contentResolver)) }
     var confirmar by rememberSaveable { mutableStateOf(false) }
     val destino = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) backup.exportar(uri)
