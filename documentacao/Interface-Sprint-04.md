@@ -62,3 +62,9 @@ A leitura aceita o formato 1 e banco 4, verifica identificadores únicos e posit
 A revisão final adicionou testes de restauração e condicionou a publicação à aprovação dos testes unitários, lint e suíte Android em emulador API 35. O roteiro de avaliação manual está em Testes-Sprint-04.md. A avaliação pela parceira não foi realizada e permanece como pendência de validação externa.
 
 A versão 0.4.0 é distribuída como APK de entrega acadêmica com assinatura de depuração. O README apresenta instalação, cuidados com atualizações, backup e limitações. A assinatura permanente para distribuição de uso real ainda não está configurada.
+
+## Ícone do aplicativo — versão 0.4.1
+
+O ícone reúne uma prancheta, uma pessoa e uma marca de conclusão, representando a organização das demandas de RH. Usa azul-petróleo, branco e verde. Está configurado no manifesto como ícone normal e redondo. O Android aplica a máscara escolhida pelo aparelho; a composição tem margem para evitar cortes. No Android 13 ou superior há uma variante monocromática vetorial para os ícones temáticos, quando habilitados pelo usuário.
+
+A arte principal foi gerada para o projeto e está em `app/src/main/res/drawable-nodpi/icone_gestrh.png`. Os recursos adaptáveis e monocromáticos ficam nas pastas `mipmap-anydpi-v26`, `mipmap-anydpi-v33` e `drawable`.
