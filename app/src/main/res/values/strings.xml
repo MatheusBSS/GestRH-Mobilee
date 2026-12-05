@@ -114,11 +114,17 @@
     <string name="aviso_prazo_titulo">Confira os prazos do GestRH</string>
     <string name="aviso_prazo_texto">Há atividades que precisam de atenção. Abra o aplicativo para consultar.</string>
     <string name="backup_titulo">Cópia de segurança</string>
-    <string name="backup_descricao">Exporte demandas e funcionários em um arquivo JSON. A restauração será disponibilizada na próxima etapa.</string>
+    <string name="backup_descricao">Exporte seus dados para um arquivo JSON ou restaure uma cópia salva anteriormente. A restauração substitui os registros deste aparelho.</string>
     <string name="backup_exportar">Exportar backup</string>
     <string name="backup_exportando">Exportando…</string>
     <string name="backup_sucesso">Backup salvo no local escolhido.</string>
     <string name="backup_erro">Não foi possível concluir o backup. O arquivo pode estar incompleto; descarte-o e tente novamente.</string>
     <string name="backup_cuidado">O arquivo inclui nomes e observações, sem criptografia. Escolha um local protegido. Nenhum arquivo é enviado automaticamente.</string>
     <string name="backup_local">Escolher local</string>
+    <string name="backup_restaurar">Restaurar backup</string>
+    <string name="backup_processando">Aguarde…</string>
+    <string name="restauracao_sucesso">Backup restaurado. Seus registros já estão disponíveis.</string>
+    <string name="restauracao_erro">Não foi possível restaurar. Os registros atuais foram mantidos. Escolha um backup válido do GestRH, de até 10 MB, e tente novamente.</string>
+    <string name="restauracao_aviso">Esta cópia contém %1$d funcionários e %2$d demandas. Criada em %3$s.\n\nTodos os registros atuais serão substituídos, inclusive se a cópia estiver vazia. Exporte seus dados antes de continuar se precisar guardá-los. Esta ação não pode ser desfeita.</string>
+    <string name="restauracao_confirmar">Substituir e restaurar</string>
 </resources>

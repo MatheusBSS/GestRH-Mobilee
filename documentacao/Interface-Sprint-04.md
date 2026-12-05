@@ -50,4 +50,15 @@ A exclusão é solicitada nos detalhes da demanda ou na consulta de um funcioná
 
 Os lembretes ficam desativados inicialmente. Em Configurações, a pessoa pode ativá-los e conceder a permissão de notificações no Android. O WorkManager verifica periodicamente atividades não concluídas com prazo até amanhã, incluindo vencidas. É enviado no máximo um aviso por dia, sem horário exato: o Android pode adiar a execução por economia de bateria. Desativar cancela o trabalho e o aviso. As notificações não mostram nomes, títulos ou observações.
 
-O backup é um arquivo JSON escolhido pelo seletor de arquivos do Android. Inclui versão do formato, versão do banco, data de exportação, identificadores, funcionários, demandas, prazos, situações, prioridades e vínculos. A leitura usa uma transação para produzir uma cópia consistente. A exportação não remove nem altera dados. O arquivo não é criptografado e deve ser guardado em local protegido. Não há envio automático nem permissão ampla de armazenamento. A restauração continua reservada à etapa 10.
+O backup é um arquivo JSON escolhido pelo seletor de arquivos do Android. Inclui versão do formato, versão do banco, data de exportação, identificadores, funcionários, demandas, prazos, situações, prioridades e vínculos. A leitura usa uma transação para produzir uma cópia consistente. A exportação não remove nem altera dados. O arquivo não é criptografado e deve ser guardado em local protegido. Não há envio automático nem permissão ampla de armazenamento. A restauração foi adicionada na etapa 10, descrita abaixo.
+
+
+## Etapas 10, 11 e 12
+
+Em Configurações, a restauração permite selecionar um JSON exportado pelo aplicativo e conferir data e quantidades. A confirmação informa que todos os registros atuais serão substituídos. Cancelar preserva os dados; confirmar executa a operação em uma única transação, incluindo funcionários e demandas vinculadas. Uma falha desfaz toda a operação. A interface informa sucesso ou falha sem declarar conclusão antes do término.
+
+A leitura aceita o formato 1 e banco 4, verifica identificadores únicos e positivos, vínculos existentes, datas, situações e prioridades. Arquivos maiores que 10 MB ou inválidos são recusados antes de modificar o banco. O arquivo vazio é permitido, com o mesmo aviso explícito de substituição. As preferências de lembretes permanecem no aparelho.
+
+A revisão final adicionou testes de restauração e condicionou a publicação à aprovação dos testes unitários, lint e suíte Android em emulador API 35. O roteiro de avaliação manual está em Testes-Sprint-04.md. A avaliação pela parceira não foi realizada e permanece como pendência de validação externa.
+
+A versão 0.4.0 é distribuída como APK de entrega acadêmica com assinatura de depuração. O README apresenta instalação, cuidados com atualizações, backup e limitações. A assinatura permanente para distribuição de uso real ainda não está configurada.

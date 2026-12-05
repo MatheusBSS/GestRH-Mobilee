@@ -1,4 +1,4 @@
-name: Gerar APK de testes
+name: Verificar e publicar APK da Sprint 04
 
 on:
   workflow_dispatch:
@@ -21,6 +21,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verificar_android:
+    uses: ./.github/workflows/testar-navegacao.yml
+
   compilar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -46,9 +49,9 @@ jobs:
       - name: Preparar download
         run: |
           mkdir -p entrega
-          cp app/build/outputs/apk/debug/app-debug.apk entrega/GestRH-Mobile-0.3.0-teste.apk
+          cp app/build/outputs/apk/debug/app-debug.apk entrega/GestRH-Mobile-0.4.0.apk
           cd entrega
-          sha256sum GestRH-Mobile-0.3.0-teste.apk > SHA256SUMS.txt
+          sha256sum GestRH-Mobile-0.4.0.apk > SHA256SUMS.txt
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
@@ -66,7 +69,7 @@ jobs:
           if-no-files-found: ignore
 
   publicar:
-    needs: compilar
+    needs: [compilar, verificar_android]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -78,27 +81,29 @@ jobs:
         with:
           name: apk-teste
           path: entrega
-      - name: Publicar versão de testes
+      - name: Publicar entrega da Sprint 04
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           COMMIT: ${{ github.sha }}
-          TAG: v0.3.0-teste.${{ github.run_number }}
+          TAG: v0.4.0-sprint04.${{ github.run_number }}
         run: |
           cat > notas.md <<'NOTAS'
-          Versão de testes da Sprint 03: destaque de vencidas, filtros, busca por título, resumo geral e ordenação por prazo, além do cadastro, edição e vínculo com funcionários.
+          Entrega acadêmica da Sprint 04 (0.4.0): navegação e telas renovadas, detalhes das demandas, prioridades, consulta por funcionário, exclusão com confirmação, lembretes opcionais, exportação e restauração de backup JSON. Inclui os recursos das sprints anteriores.
 
-          Baixe GestRH-Mobile-0.3.0-teste.apk abaixo. No Android, abra o arquivo e autorize a instalação pelo aplicativo usado para baixá-lo, se solicitado. Compatível com Android 8.0 ou superior.
+          Baixe GestRH-Mobile-0.4.0.apk abaixo e abra no Android 8.0 ou superior. Se solicitado, permita a instalação pelo navegador utilizado. O arquivo SHA256SUMS.txt permite conferir a integridade do download.
 
-          O APK foi compilado e analisado pelo Android Lint; os testes unitários das regras foram executados. Os testes de interface Android foram compilados, mas não executados neste workflow. A validação visual e funcional desta versão no aparelho permanece pendente.
+          Esta publicação só ocorre após compilação, Android Lint, testes unitários e execução de toda a suíte instrumentada no emulador API 35. Os resultados estão no GitHub Actions. A avaliação da parceira e o teste desta versão no celular real continuam pendentes; não são substituídos pelos testes automatizados.
 
-          Esta compilação usa assinatura de depuração gerada pelo executor. Não é a assinatura definitiva: pode não atualizar uma instalação anterior, inclusive a instalada pelo Android Studio. Não desinstale uma versão com dados importantes; a desinstalação apaga os registros locais. Use esta versão com dados fictícios em um aparelho de testes. Uma assinatura permanente deverá ser configurada antes da distribuição para uso real.
+          O APK usa assinatura de depuração gerada pelo executor, sem chave permanente. É uma entrega acadêmica para avaliação com dados fictícios, não uma distribuição de produção. Pode não atualizar instalações anteriores. Não desinstale se houver dados importantes: a desinstalação apaga os registros locais. Se a versão instalada oferece exportação, guarde e confira o backup antes de qualquer troca. Se não oferece, mantenha a instalação e use outro aparelho/emulador para avaliar.
+
+          Em Configurações, exporte ou restaure backups. A restauração substitui todos os registros após confirmação, preservando os vínculos da cópia. O JSON não é criptografado: guarde-o em local protegido. Os lembretes são opcionais e podem ser adiados pelo Android; não têm horário exato.
           NOTAS
           printf '\nCommit: %s\n' "$COMMIT" >> notas.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo 'A versão desta execução já existe; nenhum arquivo será substituído.'
           else
-            gh release create "$TAG" entrega/GestRH-Mobile-0.3.0-teste.apk entrega/SHA256SUMS.txt \
-              --target "$COMMIT" --title 'GestRH Mobile 0.3.0 — Testes da Sprint 03' \
+            gh release create "$TAG" entrega/GestRH-Mobile-0.4.0.apk entrega/SHA256SUMS.txt \
+              --target "$COMMIT" --title 'GestRH Mobile 0.4.0 — Entrega da Sprint 04' \
               --notes-file notas.md --prerelease
           fi
