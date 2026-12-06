@@ -29,6 +29,18 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
+
+internal fun registrarEvidencia(nome: String) {
+    val instrumentacao = InstrumentationRegistry.getInstrumentation()
+    val pasta = File(instrumentacao.targetContext.getExternalFilesDir(null), "capturas-navegacao")
+    pasta.mkdirs()
+    instrumentacao.waitForIdleSync()
+    android.os.SystemClock.sleep(300)
+    val imagem = requireNotNull(instrumentacao.uiAutomation.takeScreenshot())
+    File(pasta, "$nome.png").outputStream().use { imagem.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    imagem.recycle()
+}
+
 class NavegacaoPrincipalTest {
     @get:Rule
     val tela = createAndroidComposeRule<ComponentActivity>()
