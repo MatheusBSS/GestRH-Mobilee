@@ -42,6 +42,7 @@ class ExclusaoRegistroTest {
         tela.onNodeWithText("Atividade vinculada").performScrollTo().performClick()
         tela.onNodeWithText("Excluir demanda").performScrollTo().performClick()
         tela.onNodeWithText("Confirmar exclusão").assertIsDisplayed()
+        tela.waitForIdle(); registrarEvidencia("10-confirmacao-exclusao")
         tela.onNodeWithText("Cancelar").performClick()
         runBlocking { assertNotNull(demandas.buscarDemanda(id)) }
         tela.onNodeWithText("Excluir demanda").performScrollTo().performClick()
@@ -54,6 +55,7 @@ class ExclusaoRegistroTest {
     }
     @Test fun confirmaExclusaoDaPessoaEPreservaDemanda() {
         tela.onNodeWithText("Excluir funcionário").performClick()
+        tela.waitForIdle(); registrarEvidencia("11-exclusao-funcionario")
         tela.onNodeWithText("Cancelar").performClick()
         runBlocking { assertEquals(pessoa, demandas.buscarDemanda(id)?.funcionarioId) }
         tela.onNodeWithText("Excluir funcionário").performClick()

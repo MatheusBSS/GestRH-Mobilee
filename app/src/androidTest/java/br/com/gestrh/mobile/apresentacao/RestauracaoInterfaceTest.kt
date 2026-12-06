@@ -29,17 +29,29 @@ class RestauracaoInterfaceTest {
             runBlocking { banco.demandas().inserir(Demanda(titulo = "Atual", prazo = LocalDate.now())) }
             arquivo.writeText(serializarBackup(listOf(Demanda(25, "Restaurada", LocalDate.now())), emptyList()))
             tela.setContent { TemaGestRH { ConfiguracaoBackup(modelo) } }
+            tela.waitForIdle(); registrarEvidencia("12-backup-controles")
+            tela.onNodeWithText("Exportar backup").performClick()
+            tela.waitForIdle(); registrarEvidencia("13-backup-aviso")
+            tela.onNodeWithText("Cancelar").performClick()
+            val exportado = File(contexto.cacheDir, "evidencia-exportado.json")
+            tela.runOnIdle { modelo.exportar(Uri.fromFile(exportado)) }
+            tela.waitUntil(5000) { modelo.resultado == true }
+            tela.waitForIdle(); registrarEvidencia("14-backup-exportado")
+            assertTrue(exportado.readText().contains("Atual"))
+            exportado.delete()
             fun selecionar() {
                 tela.runOnIdle { modelo.selecionar(Uri.fromFile(arquivo)) }
                 tela.waitUntil(5000) { tela.onAllNodesWithText("Substituir e restaurar").fetchSemanticsNodes().isNotEmpty() }
             }
             selecionar()
+            tela.waitForIdle(); registrarEvidencia("15-restauracao-confirmacao")
             tela.onNodeWithText("Cancelar").performClick()
             tela.onNodeWithText("Substituir e restaurar").assertDoesNotExist()
             runBlocking { assertEquals("Atual", banco.demandas().listarParaBackup().single().titulo) }
             selecionar()
             tela.onNodeWithText("Substituir e restaurar").performClick()
             tela.waitUntil(5000) { tela.onAllNodesWithText("Backup restaurado. Seus registros já estão disponíveis.").fetchSemanticsNodes().isNotEmpty() }
+            tela.waitForIdle(); registrarEvidencia("16-restauracao-concluida")
             runBlocking { assertEquals("Restaurada", banco.demandas().listarParaBackup().single().titulo) }
         } finally { arquivo.delete(); banco.close() }
     }
